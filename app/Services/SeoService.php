@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\BlogBuilderPost;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
@@ -18,12 +19,18 @@ class SeoService
         $developer = "{$devName} ({$devAlias})";
 
         $defaultTitle = config('site.name') . ' - ' . config('site.tagline');
-        $title = $options['title'] ?? $defaultTitle;
-        if (!Str::contains($title, $siteName)) {
-            $title .= ' | ' . $siteName;
-        }
+        $rawTitle = (string) ($options['title'] ?? $defaultTitle);
 
-        $description = $options['description'] ?? config('site.description');
+        // Decode any pre-existing HTML entities so e() never double-escapes (e.g. & to &amp;amp;)
+        $decodedTitle = html_entity_decode($rawTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        // Clean up redundant branding suffixes like " | CypherLab | CypherLab" or " | CypherLabs"
+        $cleanedTitle = preg_replace('/\s*\|\s*CypherLabs?\s*$/i', '', trim($decodedTitle));
+        $title = !empty($cleanedTitle) ? $cleanedTitle . ' | ' . $siteName : $defaultTitle;
+
+        $rawDescription = (string) ($options['description'] ?? config('site.description'));
+        $description = html_entity_decode($rawDescription, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
         $canonical = $options['canonical'] ?? url()->current();
         $robots = $options['robots'] ?? 'index, follow';
         $image = $options['image'] ?? asset(config('site.default_og_image', 'assets/images/og-default.png'));
@@ -51,6 +58,53 @@ class SeoService
         $html[] = '<meta name="twitter:image" content="' . e($image) . '">';
 
         return implode("\n    ", $html);
+    }
+
+    /**
+     * Generate JSON-LD Article Schema for Blog posts dynamically.
+     */
+    public static function generateArticleSchema(BlogBuilderPost $post): string
+    {
+        $rawTitle = (string) ($post->seo_title ?: $post->title);
+        $title = html_entity_decode($rawTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        $rawDesc = (string) ($post->meta_description ?: Str::limit(strip_tags((string) ($post->html ?? '')), 160));
+        $description = html_entity_decode($rawDesc, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        $publishedAt = ($post->published_at ?? $post->created_at ?? now())->toIso8601String();
+        $modifiedAt = ($post->updated_at ?? $post->published_at ?? $post->created_at ?? now())->toIso8601String();
+        $image = $post->og_image ?: ($post->featured_image_url ?: asset(config('site.default_og_image', 'assets/images/og-default.png')));
+        $canonicalUrl = $post->resolveCanonicalUrl();
+
+        $authorName = $post->author->name ?? config('site.developer.name', 'Brijesh Verma');
+        $authorAlias = config('site.developer.alias', 'Programmer Brijesh');
+
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => $post->schema_type ?? 'Article',
+            'headline' => $title,
+            'description' => $description,
+            'image' => $image,
+            'datePublished' => $publishedAt,
+            'dateModified' => $modifiedAt,
+            'author' => [
+                '@type' => 'Person',
+                'name' => $authorName,
+                'alternateName' => $authorAlias,
+                'url' => route('about'),
+            ],
+            'publisher' => [
+                '@type' => 'Organization',
+                'name' => config('site.name', 'CypherLab'),
+                'url' => route('home'),
+            ],
+            'mainEntityOfPage' => [
+                '@type' => 'WebPage',
+                '@id' => $canonicalUrl,
+            ],
+        ];
+
+        return '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . '</script>';
     }
 
     /**

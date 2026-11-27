@@ -1084,7 +1084,7 @@
                         <i class="fas fa-star"></i> Spotlight Story
                     </div>
                     <h2 class="featured-main-title">
-                        <a href="{{ route('article.show', $featuredPost->slug) }}">
+                        <a href="{{ route('blog.show', $featuredPost->slug) }}">
                             {{ $featuredPost->title }}
                         </a>
                     </h2>
@@ -1107,7 +1107,7 @@
                             </div>
                         </div>
                     </div>
-                    <a href="{{ route('article.show', $featuredPost->slug) }}" class="featured-cta-link">
+                    <a href="{{ route('blog.show', $featuredPost->slug) }}" class="featured-cta-link">
                         <span>Read Full Article</span> <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -1157,7 +1157,7 @@
 
                 <div class="blog-card-body">
                     <h3 class="blog-card-title">
-                        <a href="{{ route('article.show', $post->slug) }}">
+                        <a href="{{ route('blog.show', $post->slug) }}">
                             {{ Str::limit($post->title, 64) }}
                         </a>
                     </h3>
@@ -1175,7 +1175,7 @@
                                 <i class="far fa-eye me-1"></i>{{ number_format($post->views) }}
                             </span>
                         </div>
-                        <a href="{{ route('article.show', $post->slug) }}" class="card-action-link">
+                        <a href="{{ route('blog.show', $post->slug) }}" class="card-action-link">
                             <span>Read</span> <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>

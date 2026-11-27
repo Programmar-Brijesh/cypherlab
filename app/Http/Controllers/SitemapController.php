@@ -106,10 +106,8 @@ class SitemapController extends Controller
                 ->get();
 
             foreach ($posts as $post) {
-                // Canonical URL logic matching show.blade.php: $post->canonical_url ?: route('blog.show', $post->slug)
-                $canonical = !empty($post->canonical_url)
-                    ? $post->canonical_url
-                    : route('blog.show', $post->slug);
+                // Canonical URL logic matching show.blade.php: $post->resolveCanonicalUrl()
+                $canonical = $post->resolveCanonicalUrl();
 
                 $loc = $this->resolveCanonicalUrl($canonical);
 

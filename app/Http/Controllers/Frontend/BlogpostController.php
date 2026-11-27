@@ -240,7 +240,7 @@ class BlogpostController extends Controller
                 : 'Draft saved successfully.',
             'post_id' => $post->id,
             'slug' => $post->slug,
-            'url' => route('article.show', $post->slug),
+            'url' => route('blog.show', $post->slug),
             'redirect' => route('dashboard'),
         ]);
     }

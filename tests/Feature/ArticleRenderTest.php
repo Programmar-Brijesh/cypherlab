@@ -41,7 +41,7 @@ class ArticleRenderTest extends TestCase
             'published_at' => now(),
         ]);
 
-        $response = $this->get(route('article.show', $post->slug));
+        $response = $this->get(route('blog.show', $post->slug));
 
         $response->assertStatus(200);
         $response->assertSee('Free QR Code Generator Online');
@@ -71,7 +71,7 @@ class ArticleRenderTest extends TestCase
             'published_at' => now(),
         ]);
 
-        $response = $this->get(route('article.show', $post->slug));
+        $response = $this->get(route('blog.show', $post->slug));
 
         $response->assertStatus(200);
         $response->assertSee('id="wx-toc-card"', false);

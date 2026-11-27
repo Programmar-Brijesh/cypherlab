@@ -1,42 +1,17 @@
 @extends('layouts.app')
 
-@section('title', ($post->seo_title ?: $post->title) . ' | CypherLab')
+@section('title', $post->seo_title ?: $post->title)
 @section('meta_description', $post->meta_description ?: \Illuminate\Support\Str::limit(strip_tags($post->html), 160))
-@section('canonical', $post->canonical_url ?: route('blog.show', $post->slug))
+@section('canonical', $post->resolveCanonicalUrl())
 @section('og_image', $post->og_image ?: ($post->featured_image_url ?: asset('assets/images/og-default.png')))
 @section('main_class', 'w-100 p-0 m-0')
 
 @push('schema')
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@type": "{{ $post->schema_type ?? 'Article' }}",
-  "headline": "{{ e($post->seo_title ?: $post->title) }}",
-  "description": "{{ e($post->meta_description ?: \Illuminate\Support\Str::limit(strip_tags($post->html), 160)) }}",
-  "image": "{{ $post->og_image ?: ($post->featured_image_url ?: asset('assets/images/og-default.png')) }}",
-  "datePublished": "{{ ($post->published_at ?? $post->created_at)->toIso8601String() }}",
-  "dateModified": "{{ ($post->updated_at ?? $post->published_at ?? $post->created_at)->toIso8601String() }}",
-  "author": {
-    "@type": "Person",
-    "name": "{{ $post->author->name ?? 'Brijesh Verma' }}",
-    "alternateName": "Programmer Brijesh",
-    "url": "{{ route('about') }}"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "CypherLab",
-    "url": "{{ route('home') }}"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "{{ route('blog.show', $post->slug) }}"
-  }
-}
-</script>
+{!! \App\Services\SeoService::generateArticleSchema($post) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'Blog' => route('blog.index'),
-    $post->title => route('blog.show', $post->slug),
+    $post->title => $post->resolveCanonicalUrl(),
 ]) !!}
 @endpush
 

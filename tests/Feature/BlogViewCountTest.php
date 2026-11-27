@@ -61,7 +61,7 @@ class BlogViewCountTest extends TestCase
     {
         $post = $this->createPost();
 
-        $response = $this->get(route('article.show', $post->slug));
+        $response = $this->get(route('blog.show', $post->slug));
 
         $response->assertStatus(200);
         $this->assertEquals(1, $post->fresh()->views);
@@ -75,11 +75,11 @@ class BlogViewCountTest extends TestCase
     {
         $post = $this->createPost();
 
-        $this->get(route('article.show', $post->slug));
+        $this->get(route('blog.show', $post->slug));
         $this->assertEquals(1, $post->fresh()->views);
 
         // Immediate refresh within the same session/cookie
-        $this->get(route('article.show', $post->slug));
+        $this->get(route('blog.show', $post->slug));
         $this->assertEquals(1, $post->fresh()->views);
     }
 
@@ -91,13 +91,13 @@ class BlogViewCountTest extends TestCase
         $post = $this->createPost();
 
         // Visit at T=0
-        $this->get(route('article.show', $post->slug));
+        $this->get(route('blog.show', $post->slug));
         $this->assertEquals(1, $post->fresh()->views);
 
         // Travel 12 hours forward
         Carbon::setTestNow(now()->addHours(12));
 
-        $this->get(route('article.show', $post->slug));
+        $this->get(route('blog.show', $post->slug));
         $this->assertEquals(1, $post->fresh()->views);
 
         Carbon::setTestNow(); // Reset time
@@ -112,12 +112,12 @@ class BlogViewCountTest extends TestCase
         $postB = $this->createPost(['title' => 'Article Beta']);
 
         // Same visitor visits Post A
-        $this->get(route('article.show', $postA->slug));
+        $this->get(route('blog.show', $postA->slug));
         $this->assertEquals(1, $postA->fresh()->views);
         $this->assertEquals(0, $postB->fresh()->views);
 
         // Same visitor visits Post B
-        $this->get(route('article.show', $postB->slug));
+        $this->get(route('blog.show', $postB->slug));
         $this->assertEquals(1, $postA->fresh()->views);
         $this->assertEquals(1, $postB->fresh()->views);
     }
@@ -131,12 +131,12 @@ class BlogViewCountTest extends TestCase
 
         // Visitor 1
         $this->withCookie('cypher_vid', 'visitor-token-1')
-            ->get(route('article.show', $post->slug));
+            ->get(route('blog.show', $post->slug));
         $this->assertEquals(1, $post->fresh()->views);
 
         // Visitor 2
         $this->withCookie('cypher_vid', 'visitor-token-2')
-            ->get(route('article.show', $post->slug));
+            ->get(route('blog.show', $post->slug));
         $this->assertEquals(2, $post->fresh()->views);
     }
 
@@ -151,14 +151,14 @@ class BlogViewCountTest extends TestCase
 
         // Initial visit at T=0
         $this->withCookie('cypher_vid', $token)
-            ->get(route('article.show', $post->slug));
+            ->get(route('blog.show', $post->slug));
         $this->assertEquals(1, $post->fresh()->views);
 
         // Advance time by 25 hours (past the 24-hour window)
         Carbon::setTestNow(now()->addHours(25));
 
         $this->withCookie('cypher_vid', $token)
-            ->get(route('article.show', $post->slug));
+            ->get(route('blog.show', $post->slug));
         $this->assertEquals(2, $post->fresh()->views);
 
         Carbon::setTestNow(); // Reset time
@@ -176,7 +176,7 @@ class BlogViewCountTest extends TestCase
         ]);
 
         // Attempting to visit draft route returns 404
-        $response = $this->get(route('article.show', $draftPost->slug));
+        $response = $this->get(route('blog.show', $draftPost->slug));
         $response->assertStatus(404);
         $this->assertEquals(0, $draftPost->fresh()->views);
 
@@ -196,17 +196,17 @@ class BlogViewCountTest extends TestCase
 
         // Googlebot
         $this->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'])
-            ->get(route('article.show', $post->slug));
+            ->get(route('blog.show', $post->slug));
         $this->assertEquals(0, $post->fresh()->views);
 
         // AhrefsBot
         $this->withHeaders(['User-Agent' => 'Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)'])
-            ->get(route('article.show', $post->slug));
+            ->get(route('blog.show', $post->slug));
         $this->assertEquals(0, $post->fresh()->views);
 
         // Real browser
         $this->withHeaders(['User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'])
-            ->get(route('article.show', $post->slug));
+            ->get(route('blog.show', $post->slug));
         $this->assertEquals(1, $post->fresh()->views);
     }
 
@@ -218,7 +218,7 @@ class BlogViewCountTest extends TestCase
         $post = $this->createPost();
         $service = app(BlogViewService::class);
 
-        $request = Request::create(route('article.show', $post->slug));
+        $request = Request::create(route('blog.show', $post->slug));
         $request->cookies->set('cypher_vid', 'concurrent-tester-token');
 
         // Simulate two near-simultaneous calls
@@ -239,7 +239,7 @@ class BlogViewCountTest extends TestCase
             'html' => '<h2>Detailed Section</h2><p>Technical architecture explanation.</p>',
         ]);
 
-        $response = $this->get(route('article.show', $post->slug));
+        $response = $this->get(route('blog.show', $post->slug));
 
         $response->assertStatus(200);
         $response->assertSee('Detailed Section');

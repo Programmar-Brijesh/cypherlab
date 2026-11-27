@@ -63,8 +63,18 @@ Route::middleware(['auth', 'admin'])->prefix('admin/categories')->group(function
     Route::delete('/{id}', [CategoryController::class, 'destroy'])->name('admin.categories.destroy');
 });
 
-Route::get('/articles', [BlogpostController::class, 'index'])->name('article.index');
-Route::get('/article/{slug}', [BlogpostController::class, 'show'])->name('article.show');
+// Legacy article route redirects (HTTP 301 Permanent Consolidation)
+Route::get('/articles', function (\Illuminate\Http\Request $request) {
+    $queryString = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    $target = route('blog.index') . ($queryString ? '?' . $queryString : '');
+    return redirect($target, 301);
+})->name('article.index');
+
+Route::get('/article/{slug}', function (\Illuminate\Http\Request $request, string $slug) {
+    $queryString = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    $target = route('blog.show', ['slug' => $slug]) . ($queryString ? '?' . $queryString : '');
+    return redirect($target, 301);
+})->name('article.show');
 
 
 
