@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Image to PDF Studio – Convert JPG, PNG, WebP to PDF | CypherLabs')
-@section('meta_description', 'Convert JPG, PNG, and WebP images to PDF. Fully customizable page sizes, orientation, margins, rotation, and drag & drop reordering.')
+@section('title', 'Free Online Image to PDF Converter – Convert JPG & PNG to PDF | CypherLab')
+@section('meta_description', 'Convert JPG, PNG, and WebP images to PDF. Fully customizable page sizes, orientation, margins, rotation, and drag & drop reordering. 100% free tool by CypherLab.')
+@section('canonical', route('image.to-pdf'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online Image to PDF Converter (PDF Werkstatt)', 'Convert JPG, PNG, and WebP images to single or multi-page PDF documents.', route('image.to-pdf')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'PDF Tools' => route('pdf.tools'),
+    'Image to PDF' => route('image.to-pdf'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema(config('tools.image-to-pdf.faqs')) !!}
+@endpush
 
 @section('content')
 
@@ -411,7 +422,7 @@
                 <i class="fas fa-images me-1"></i> IMAGE TO PDF STUDIO
             </div>
             <h1 class="img-hero-title">
-                Convert Images to <span class="grad-text">PDF Studio</span>
+                Free Online <span class="grad-text">Image to PDF Converter</span>
             </h1>
             <p class="img-hero-sub">
                 Convert JPG, PNG, and WebP images to structured PDF documents with custom page sizes, orientations, margins, rotation, and drag-and-drop reordering.

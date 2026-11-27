@@ -1,10 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Free Online Image Compressor – Reduce JPG, PNG & WebP Size | CypherLab')
+@section('title', 'Free Online Image Compressor – Reduce JPG, PNG & WebP File Size | CypherLab')
 @section('meta_description', 'Compress JPEG, PNG & WebP images online without losing quality. Up to 85% file size reduction. 100% free & private client-side tool by CypherLab.')
+@section('canonical', route('tools.image-compressor'))
 
 @push('schema')
-{!! \App\Services\SeoService::generateSoftwareSchema('Visual Forge - Free Online Image Compressor', 'Compress JPEG, PNG & WebP images with up to 85% file size reduction directly in your browser.', route('tools.image-compressor')) !!}
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online Image Compressor (Visual Forge)', 'Compress JPEG, PNG & WebP images with up to 85% file size reduction directly in your browser.', route('tools.image-compressor')) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'Tools' => route('home'),
@@ -438,7 +439,7 @@
                 <i class="fas fa-compress-arrows-alt"></i> VISUAL FORGE STUDIO
             </div>
             <h1 class="img-hero-title">
-                Ultra-Fast Client-Side <span class="grad-text">Image Optimizer</span>
+                Free Online <span class="grad-text">Image Compressor</span>
             </h1>
             <p class="img-hero-sub">
                 Reduce JPEG, PNG, and WebP file sizes up to 85% with bicubic resampling, custom KB file size targets, and instant browser processing.

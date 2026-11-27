@@ -2,9 +2,10 @@
 
 @section('title', 'Free Secure Random Password Generator – Web Crypto API | CypherLab')
 @section('meta_description', 'Generate cryptographically secure random passwords with Web Crypto API. Custom length, character rules, and real-time entropy score. 100% private tool by CypherLab.')
+@section('canonical', route('tools.password-generator'))
 
 @push('schema')
-{!! \App\Services\SeoService::generateSoftwareSchema('Crypto Vault - Secure Password Generator', 'Generate cryptographically secure random passwords using the Web Crypto API.', route('tools.password-generator')) !!}
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Secure Random Password Generator (Crypto Vault)', 'Generate cryptographically secure random passwords using the Web Crypto API.', route('tools.password-generator')) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'Tools' => route('home'),
@@ -419,7 +420,7 @@
                 <i class="fas fa-shield-alt"></i> CRYPTO VAULT GENERATOR
             </div>
             <h1 class="pass-hero-title">
-                Generate Cryptographically <span class="grad-text">Secure Passwords</span>
+                Free Secure <span class="grad-text">Random Password Generator</span>
             </h1>
             <p class="pass-hero-sub">
                 Create unbreachable passwords using Web Crypto API (`crypto.getRandomValues()`). 100% private client-side execution with real-time entropy analysis.

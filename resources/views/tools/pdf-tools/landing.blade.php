@@ -2,9 +2,10 @@
 
 @section('title', 'Free Online PDF Tools Hub – Merge, Split, Compress & Convert PDF | CypherLab')
 @section('meta_description', 'Complete PDF toolkit online: merge PDFs, split pages, compress file size, convert Word to PDF, OCR text extraction & watermarking. 100% free by CypherLab.')
+@section('canonical', route('pdf.tools'))
 
 @push('schema')
-{!! \App\Services\SeoService::generateSoftwareSchema('CypherLab PDF Tools Hub', 'Complete PDF toolkit: merge, split, compress, convert Word/Images, OCR, and watermark PDFs.', route('pdf.tools')) !!}
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Tools Hub (PDF Werkstatt)', 'Complete PDF toolkit: merge, split, compress, convert Word/Images, OCR, and watermark PDFs.', route('pdf.tools')) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'PDF Tools' => route('pdf.tools'),
@@ -318,10 +319,10 @@
         <!-- HERO HEADER -->
         <div class="pdf-hero-box">
             <div class="pdf-hero-badge">
-                <i class="fas fa-file-pdf me-1"></i> CYPHERLABS PDF SUITE
+                <i class="fas fa-file-pdf me-1"></i> CYPHERLAB PDF SUITE
             </div>
             <h1 class="pdf-hero-title">
-                All-in-One Professional <span class="grad-text">PDF Toolkit</span>
+                Free Online <span class="grad-text">PDF Tools Hub</span>
             </h1>
             <p class="pdf-hero-sub">
                 Merge, split, compress, convert, OCR, and watermark PDF documents with sub-second performance and 100% client-side privacy.
@@ -453,7 +454,7 @@
 
             <details class="pdf-faq-item">
                 <summary>Do I need to create an account to use PDF tools?</summary>
-                <p>No account or registration is required. All tools in the CypherLabs PDF Suite are 100% free.</p>
+                <p>No account or registration is required. All tools in the CypherLab PDF Suite are 100% free.</p>
             </details>
         </div>
 

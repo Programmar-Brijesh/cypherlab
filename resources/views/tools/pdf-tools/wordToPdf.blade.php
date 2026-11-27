@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Word to PDF Converter Studio – Convert DOCX to PDF | CypherLabs')
-@section('meta_description', 'Convert Word (DOCX/DOC) documents to clean PDF files online with layout formatting preserved. 100% private & instant conversion.')
+@section('title', 'Free Online Word to PDF Converter – Convert DOCX to PDF | CypherLab')
+@section('meta_description', 'Convert Microsoft Word (DOCX/DOC) documents to clean PDF files online with layout formatting preserved. 100% free tool by CypherLab.')
+@section('canonical', route('word.to-pdf'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online Word to PDF Converter (PDF Werkstatt)', 'Convert Word DOCX/DOC documents into clean, professional PDF files instantly.', route('word.to-pdf')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'PDF Tools' => route('pdf.tools'),
+    'Word to PDF' => route('word.to-pdf'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema(config('tools.word-to-pdf.faqs')) !!}
+@endpush
 
 @section('content')
 
@@ -311,7 +322,7 @@
                 <i class="fas fa-file-word me-1"></i> WORD TO PDF STUDIO
             </div>
             <h1 class="word-hero-title">
-                Convert Word Documents to <span class="grad-text">PDF Studio</span>
+                Free Online <span class="grad-text">Word to PDF Converter</span>
             </h1>
             <p class="word-hero-sub">
                 Convert DOC and DOCX files to high-precision PDF documents while keeping exact fonts, images, and layout formatting preserved.
@@ -418,7 +429,7 @@
 
             <details style="border-bottom:1px solid rgba(255,255,255,0.08); padding:0.85rem 0;">
                 <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">Will tables and fonts look identical in the output PDF?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">Yes. CypherLabs Word to PDF engine parses embedded vector tables, text alignment, and styles to produce matching PDFs.</p>
+                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">Yes. CypherLab Word to PDF engine parses embedded vector tables, text alignment, and styles to produce matching PDFs.</p>
             </details>
 
             <details style="padding:0.85rem 0;">

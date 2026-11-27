@@ -28,6 +28,15 @@ class CategoryManagementTest extends TestCase
             'is_admin' => true,
         ]);
 
+        \App\Models\AuthorProfile::create([
+            'user_id' => $this->admin->id,
+            'full_name' => 'Super Admin',
+            'title' => 'Principal Architect',
+            'bio' => 'Architecture and system design.',
+            'avatar' => 'super_admin_avatar.webp',
+            'github_url' => 'https://github.com/superadmin',
+        ]);
+
         $this->regularUser = User::create([
             'name' => 'Regular User',
             'email' => 'user_' . Str::random(5) . '@cypherlabs.in',

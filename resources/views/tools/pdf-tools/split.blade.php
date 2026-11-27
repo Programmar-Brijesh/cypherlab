@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'PDF Split Studio – Extract Pages & Split PDFs | CypherLabs')
-@section('meta_description', 'Split PDF documents by page range, extract specific pages, interval splitting, or single page extraction. Fast, secure & 100% private.')
+@section('title', 'Free Online PDF Splitter – Extract & Separate PDF Pages | CypherLab')
+@section('meta_description', 'Split PDF documents by page range, extract specific pages, or export as individual files online. Fast, secure & free tool by CypherLab.')
+@section('canonical', route('pdf.split'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Splitter (PDF Werkstatt)', 'Split PDF documents by page ranges, extract specific pages, or export all pages.', route('pdf.split')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'PDF Tools' => route('pdf.tools'),
+    'PDF Splitter' => route('pdf.split'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-split.faqs')) !!}
+@endpush
 
 @section('content')
 
@@ -325,7 +336,7 @@
                 <i class="fas fa-cut me-1"></i> PDF SPLIT STUDIO
             </div>
             <h1 class="split-hero-title">
-                Extract & Split PDF <span class="grad-text">Documents</span>
+                Free Online <span class="grad-text">PDF Splitter</span>
             </h1>
             <p class="split-hero-sub">
                 Split PDF pages by custom range, extract specific pages, split at intervals, or export individual single-page PDFs instantly.

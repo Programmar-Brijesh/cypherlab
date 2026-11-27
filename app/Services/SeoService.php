@@ -76,7 +76,8 @@ class SeoService
         $image = $post->og_image ?: ($post->featured_image_url ?: asset(config('site.default_og_image', 'assets/images/og-default.png')));
         $canonicalUrl = $post->resolveCanonicalUrl();
 
-        $authorName = $post->author->name ?? config('site.developer.name', 'Brijesh Verma');
+        $authorName = $post->author_display_name;
+        $authorTitle = $post->author_display_title;
         $authorAlias = config('site.developer.alias', 'Programmer Brijesh');
 
         $schema = [
@@ -91,6 +92,7 @@ class SeoService
                 '@type' => 'Person',
                 'name' => $authorName,
                 'alternateName' => $authorAlias,
+                'jobTitle' => $authorTitle,
                 'url' => route('about'),
             ],
             'publisher' => [

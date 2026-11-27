@@ -26,6 +26,15 @@ class BlogCategorySaveTest extends TestCase
             'is_admin' => true,
         ]);
 
+        \App\Models\AuthorProfile::create([
+            'user_id' => $this->admin->id,
+            'full_name' => 'Admin Test',
+            'title' => 'Lead Engineer',
+            'bio' => 'Software engineering testing bio.',
+            'avatar' => 'admin_test_avatar.webp',
+            'github_url' => 'https://github.com/admintest',
+        ]);
+
         $this->category = BlogCategory::create([
             'name' => 'Test Engineering',
             'slug' => 'test-engineering',

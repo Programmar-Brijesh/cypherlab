@@ -56,11 +56,35 @@ class BlogController extends Controller
 
     public function create()
     {
+        $user = \Illuminate\Support\Facades\Auth::user() ?? \Illuminate\Support\Facades\Session::get('user');
+        if ($user && $user->is_admin && method_exists($user, 'canCreateBlogs') && !$user->canCreateBlogs()) {
+            return redirect()->route('dashboard')
+                ->with('error', 'Permission Denied: Your account does not have permission to create blogs.');
+        }
+
+        if ($user && $user->is_admin && method_exists($user, 'hasCompleteProfile') && !$user->hasCompleteProfile()) {
+            return redirect()->route('admin.profile.edit')
+                ->with('warning', 'Author details must be completed before creating blogs.')
+                ->with('missing_fields', $user->getMissingProfileFields());
+        }
+
         return view('blog.create');
     }
 
     public function store(Request $request)
     {
+        $user = \Illuminate\Support\Facades\Auth::user() ?? \Illuminate\Support\Facades\Session::get('user');
+        if ($user && $user->is_admin && method_exists($user, 'canCreateBlogs') && !$user->canCreateBlogs()) {
+            return redirect()->route('dashboard')
+                ->with('error', 'Permission Denied: Your account does not have permission to create blogs.');
+        }
+
+        if ($user && $user->is_admin && method_exists($user, 'hasCompleteProfile') && !$user->hasCompleteProfile()) {
+            return redirect()->route('admin.profile.edit')
+                ->with('warning', 'Author details must be completed before creating blogs.')
+                ->with('missing_fields', $user->getMissingProfileFields());
+        }
+
         $request->validate([
             'title' => 'required|max:255',
             'content' => 'required',

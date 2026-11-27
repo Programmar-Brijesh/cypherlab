@@ -9,7 +9,7 @@
     <div class="container">
 
         <a class="navbar-brand fw-bold" href="{{ route('home') }}">
-            <i class="fas fa-terminal me-2 text-cyan"></i>CypherLabs
+            <i class="fas fa-terminal me-2 text-cyan"></i>{{ config('site.name') }}
         </a>
 
         <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">

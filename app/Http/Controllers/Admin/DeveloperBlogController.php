@@ -13,6 +13,18 @@ class DeveloperBlogController extends Controller
 {
     public function create(Request $request)
     {
+        $user = \Illuminate\Support\Facades\Auth::user() ?? \Illuminate\Support\Facades\Session::get('user');
+        if ($user && $user->is_admin && method_exists($user, 'canCreateBlogs') && !$user->canCreateBlogs()) {
+            return redirect()->route('dashboard')
+                ->with('error', 'Permission Denied: Your account does not have permission to create blogs.');
+        }
+
+        if ($user && $user->is_admin && method_exists($user, 'hasCompleteProfile') && !$user->hasCompleteProfile()) {
+            return redirect()->route('admin.profile.edit')
+                ->with('warning', 'Author details must be completed before creating blogs.')
+                ->with('missing_fields', $user->getMissingProfileFields());
+        }
+
         $post = null;
         if ($request->has('post_id')) {
             $post = BlogBuilderPost::find($request->post_id);
@@ -38,6 +50,23 @@ class DeveloperBlogController extends Controller
 
     public function autoSave(Request $request)
     {
+        $user = \Illuminate\Support\Facades\Auth::user() ?? \Illuminate\Support\Facades\Session::get('user');
+        if ($user && $user->is_admin && method_exists($user, 'canCreateBlogs') && !$user->canCreateBlogs()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Permission Denied: Your account does not have permission to create or publish blogs.',
+            ], 403);
+        }
+
+        if ($user && $user->is_admin && method_exists($user, 'hasCompleteProfile') && !$user->hasCompleteProfile()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Author details must be completed before creating blogs.',
+                'missing_fields' => $user->getMissingProfileFields(),
+                'redirect' => route('admin.profile.edit'),
+            ], 403);
+        }
+
         $request->validate([
             'title' => 'required|string|max:255',
             'html' => 'nullable|string',
@@ -74,7 +103,31 @@ class DeveloperBlogController extends Controller
             $publishedAt = ($post->exists && $post->published_at) ? $post->published_at : now();
         }
 
-        $post->user_id = \Illuminate\Support\Facades\Auth::id() ?? (\Illuminate\Support\Facades\Session::get('user')->id ?? null);
+        // Automatic author attribution from authenticated admin (ignore spoofed client values)
+        $adminId = $user ? $user->id : (\Illuminate\Support\Facades\Auth::id() ?? (\Illuminate\Support\Facades\Session::get('user')->id ?? null));
+        if (!$post->exists) {
+            $post->created_by = $adminId;
+            $post->author_id = $adminId;
+            $post->user_id = $adminId;
+        } else {
+            $post->created_by = $post->created_by ?: $adminId;
+            $post->author_id = $post->author_id ?: $adminId;
+            $post->user_id = $post->user_id ?: $adminId;
+        }
+
+        // Snapshot author details from author profile to preserve historical attribution
+        if ($user && $user->authorProfile) {
+            $profile = $user->authorProfile;
+            $post->author_name = $profile->full_name;
+            $post->author_title = $profile->title;
+            $post->author_bio = $profile->bio;
+            $post->author_avatar = $profile->avatar;
+            $post->author_github = $profile->github_url;
+            $post->author_linkedin = $profile->linkedin_url;
+        } elseif ($user && empty($post->author_name)) {
+            $post->author_name = $user->name;
+        }
+
         $post->title = $request->title;
         $post->html = $request->html;
         $post->css = $request->css;

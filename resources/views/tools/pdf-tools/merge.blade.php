@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'PDF Merge Studio – Combine Multiple PDFs | CypherLabs')
-@section('meta_description', 'Merge multiple PDF files into one clean document. Drag & drop, reorder pages, custom output filename, and 100% private processing.')
+@section('title', 'Free Online PDF Merger – Combine PDF Files Securely | CypherLab')
+@section('meta_description', 'Merge multiple PDF files into one clean document online. Reorder pages, drag & drop, and download instantly. 100% free & secure tool by CypherLab.')
+@section('canonical', route('pdf.merge'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Merger (PDF Werkstatt)', 'Combine multiple PDF files into one clean document with custom page reordering.', route('pdf.merge')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'PDF Tools' => route('pdf.tools'),
+    'PDF Merger' => route('pdf.merge'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-merge.faqs')) !!}
+@endpush
 
 @section('content')
 
@@ -337,7 +348,7 @@
                 <i class="fas fa-object-group me-1"></i> PDF MERGE STUDIO
             </div>
             <h1 class="merge-hero-title">
-                Combine Multiple PDFs into <span class="grad-text">One Document</span>
+                Free Online <span class="grad-text">PDF Merger</span>
             </h1>
             <p class="merge-hero-sub">
                 Drag & drop PDF files, reorder pages with grip handles, and merge documents in sub-seconds with zero data retention.
@@ -423,7 +434,7 @@
         <!-- CONTENT SECTION 2: WHY CHOOSE -->
         <div class="content-card">
             <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-rocket" style="color:var(--neon-cyan);"></i> Why Choose CypherLabs PDF Merge Studio?
+                <i class="fas fa-rocket" style="color:var(--neon-cyan);"></i> Why Choose CypherLab PDF Merge Studio?
             </h3>
 
             <div class="features-grid">
@@ -458,7 +469,7 @@
 
             <details style="border-bottom:1px solid rgba(255,255,255,0.08); padding:0.85rem 0;">
                 <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">Will merging PDFs affect the quality of my images?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">No. CypherLabs PDF Merge preserves the exact resolution, embedded fonts, graphics, and structure of your original PDFs.</p>
+                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">No. CypherLab PDF Merge preserves the exact resolution, embedded fonts, graphics, and structure of your original PDFs.</p>
             </details>
 
             <details style="padding:0.85rem 0;">

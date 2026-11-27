@@ -2,9 +2,10 @@
 
 @section('title', 'Free Online JSON Formatter, Validator & Minifier | CypherLab')
 @section('meta_description', 'Format, beautify, validate, and minify JSON data online with instant syntax highlighting and error detection. 100% private client-side tool by CypherLab.')
+@section('canonical', route('tools.json-alchemist'))
 
 @push('schema')
-{!! \App\Services\SeoService::generateSoftwareSchema('JSON Alchemist - Online JSON Formatter & Validator', 'Format, beautify, validate, and minify JSON data instantly with syntax highlighting.', route('tools.json-alchemist')) !!}
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online JSON Formatter & Validator (JSON Alchemist)', 'Format, beautify, validate, and minify JSON data instantly with syntax highlighting.', route('tools.json-alchemist')) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'Tools' => route('home'),
@@ -362,13 +363,16 @@
 
     <div class="json-container">
         
+        <!-- TOP ADVERTISEMENT (LEADERBOARD) -->
+        <x-ads.leaderboard class="mb-4" />
+
         <!-- HERO HEADER -->
         <div class="json-hero-box">
             <div class="json-hero-badge">
                 <i class="fab fa-js me-1"></i> JSON ALCHEMIST STUDIO
             </div>
             <h1 class="json-hero-title">
-                Real-Time <span class="grad-text">JSON Formatter & Validator</span>
+                Free Online <span class="grad-text">JSON Formatter & Validator</span>
             </h1>
             <p class="json-hero-sub">
                 Beautify, minify, validate, and syntax highlight complex JSON structures instantly. 100% private client-side execution — zero server logging.
@@ -391,7 +395,7 @@
                     </div>
                 </div>
 
-                <textarea id="jsonInput" class="json-editor-textarea" placeholder='Paste your JSON data here...&#10;e.g. {"project":"CypherLabs","status":"active","tools":4}'></textarea>
+                <textarea id="jsonInput" class="json-editor-textarea" placeholder='Paste your JSON data here...&#10;e.g. {"project":"CypherLab","status":"active","tools":4}'></textarea>
             </div>
 
             <!-- RIGHT PANEL: FORMATTED OUTPUT -->
@@ -450,6 +454,26 @@
                 <p style="color:var(--text-muted); font-size:0.84rem; margin:0;">Compress payloads for API transport or export clean `.json` files.</p>
             </div>
         </div>
+
+        <!-- SPECIALIZED JSON UTILITIES -->
+        <div style="text-align:center; margin: 3rem 0 1.5rem;">
+            <div style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--neon-cyan); font-family:'Fira Code', monospace; margin-bottom:0.5rem;">SPECIALIZED SUITE UTILITIES</div>
+            <h3 style="color:#ffffff; font-size:1.5rem; font-weight:700; margin:0;">Deep-Dive JSON Tools</h3>
+        </div>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:2rem;">
+            <a href="{{ route('tools.json-to-typescript-interface') }}" class="json-btn-glass" style="text-decoration:none;">
+                <i class="fab fa-js me-1"></i> JSON to TypeScript
+            </a>
+            <a href="{{ route('tools.json-validator-rfc8259') }}" class="json-btn-glass" style="text-decoration:none;">
+                <i class="fas fa-check-double me-1"></i> RFC 8259 Validator
+            </a>
+            <a href="{{ route('tools.json-escape-string') }}" class="json-btn-glass" style="text-decoration:none;">
+                <i class="fas fa-quote-right me-1"></i> JSON Escape String
+            </a>
+        </div>
+
+        <!-- BOTTOM ADVERTISEMENT (MEDIUM RECTANGLE) -->
+        <x-ads.rectangle class="my-5" />
 
     </div>
 </div>
@@ -557,7 +581,7 @@
 
     function loadSampleJSON() {
         const sample = {
-            "application": "CypherLabs Developer Portal",
+            "application": "CypherLab Developer Portal",
             "version": "2.4.0",
             "active": true,
             "modules": ["QR Architect", "Visual Forge", "JSON Alchemist"],

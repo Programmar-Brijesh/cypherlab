@@ -49,6 +49,7 @@
                 <div class="d-flex gap-3 flex-wrap">
                     <a href="{{ route('home') }}" class="btn btn-outline-info rounded-pill btn-sm"><i class="fas fa-tools me-1"></i> Explore Developer Tools</a>
                     <a href="{{ route('blog.index') }}" class="btn btn-outline-light rounded-pill btn-sm"><i class="fas fa-book me-1"></i> Technical Tutorials</a>
+                    <a href="{{ route('editorial.policy') }}" class="btn btn-outline-secondary rounded-pill btn-sm text-white-50"><i class="fas fa-shield-alt me-1"></i> Editorial Standards</a>
                 </div>
             </div>
         </div>

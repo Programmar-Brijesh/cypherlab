@@ -1,7 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Base64 Vanguard – Real-Time Base64 Encoder & Decoder | CypherLabs')
-@section('meta_description', 'Fast, secure, and private Base64 encoder and decoder. Full UTF-8 Unicode & emoji support. 100% client-side tool.')
+@section('title', 'Free Online Base64 Encoder & Decoder – UTF-8 & Emoji Support | CypherLab')
+@section('meta_description', 'Fast, secure, and private Base64 encoder and decoder online. Full UTF-8 Unicode & emoji support. 100% client-side tool by CypherLab.')
+@section('canonical', route('tools.base64-vanguard'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online Base64 Encoder & Decoder (Base64 Vanguard)', 'Fast, secure, and private Base64 encoder and decoder online with UTF-8 Unicode and emoji support.', route('tools.base64-vanguard')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'Tools' => route('home'),
+    'Base64 Vanguard' => route('tools.base64-vanguard'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema([
+    'Does this tool support special characters and emojis?' => 'Yes, full UTF-8 Unicode and emoji encoding/decoding is supported.',
+    'Is my input sent to a server?' => 'No, Base64 conversion executes locally in your web browser.'
+]) !!}
+@endpush
 
 @section('content')
 
@@ -341,13 +355,16 @@
 
     <div class="b64-container">
         
+        <!-- TOP ADVERTISEMENT (LEADERBOARD) -->
+        <x-ads.leaderboard class="mb-4" />
+
         <!-- HERO HEADER -->
         <div class="b64-hero-box">
             <div class="b64-hero-badge">
                 <i class="fas fa-shield-haltered me-1"></i> BASE64 VANGUARD STUDIO
             </div>
             <h1 class="b64-hero-title">
-                Real-Time <span class="grad-text">Base64 Encoder & Decoder</span>
+                Free Online <span class="grad-text">Base64 Encoder & Decoder</span>
             </h1>
             <p class="b64-hero-sub">
                 Convert text, URLs, and JSON into Base64 or decode back instantly. Full UTF-8 Unicode & emoji support with sub-1ms client-side performance.
@@ -427,6 +444,26 @@
                 <p style="color:var(--text-muted); font-size:0.84rem; margin:0;">Uses native browser `TextEncoder` & `btoa` binaries for instant transforms.</p>
             </div>
         </div>
+
+        <!-- SPECIALIZED BASE64 UTILITIES -->
+        <div style="text-align:center; margin: 3rem 0 1.5rem;">
+            <div style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--neon-blue); font-family:'Fira Code', monospace; margin-bottom:0.5rem;">SPECIALIZED SUITE UTILITIES</div>
+            <h3 style="color:#ffffff; font-size:1.5rem; font-weight:700; margin:0;">Deep-Dive Base64 Tools</h3>
+        </div>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:2rem;">
+            <a href="{{ route('tools.base64-image-encoder') }}" class="b64-btn-glass" style="text-decoration:none;">
+                <i class="fas fa-image me-1"></i> Base64 Image Encoder
+            </a>
+            <a href="{{ route('tools.base64-decoder-utf8') }}" class="b64-btn-glass" style="text-decoration:none;">
+                <i class="fas fa-language me-1"></i> Base64 UTF-8 Decoder
+            </a>
+            <a href="{{ route('tools.url-safe-base64') }}" class="b64-btn-glass" style="text-decoration:none;">
+                <i class="fas fa-link me-1"></i> URL-Safe Base64
+            </a>
+        </div>
+
+        <!-- BOTTOM ADVERTISEMENT (MEDIUM RECTANGLE) -->
+        <x-ads.rectangle class="my-5" />
 
     </div>
 </div>

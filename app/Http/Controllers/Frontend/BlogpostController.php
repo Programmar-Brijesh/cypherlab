@@ -118,6 +118,34 @@ class BlogpostController extends Controller
 
     public function save(Request $request)
     {
+        $user = \Illuminate\Support\Facades\Auth::user() ?? \Illuminate\Support\Facades\Session::get('user');
+        if ($user && $user->is_admin && method_exists($user, 'canCreateBlogs') && !$user->canCreateBlogs()) {
+            if ($request->expectsJson() || $request->ajax() || $request->isJson()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Permission Denied: Your account does not have permission to create or publish blogs.',
+                ], 403);
+            }
+
+            return redirect()->route('dashboard')
+                ->with('error', 'Permission Denied: Your account does not have permission to create blogs.');
+        }
+
+        if ($user && $user->is_admin && method_exists($user, 'hasCompleteProfile') && !$user->hasCompleteProfile()) {
+            if ($request->expectsJson() || $request->ajax() || $request->isJson()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Author details must be completed before creating blogs.',
+                    'missing_fields' => $user->getMissingProfileFields(),
+                    'redirect' => route('admin.profile.edit'),
+                ], 403);
+            }
+
+            return redirect()->route('admin.profile.edit')
+                ->with('warning', 'Author details must be completed before creating blogs.')
+                ->with('missing_fields', $user->getMissingProfileFields());
+        }
+
         $request->validate([
             'title' => 'required|string|max:255',
             'status' => 'required|in:draft,published',
@@ -137,11 +165,34 @@ class BlogpostController extends Controller
 
         /*
     |--------------------------------------------------------------------------
-    | Basic
+    | Basic & Author Attribution
     |--------------------------------------------------------------------------
     */
 
-        $post->user_id = \Illuminate\Support\Facades\Auth::id() ?? (\Illuminate\Support\Facades\Session::get('user')->id ?? null);
+        $adminId = $user ? $user->id : (\Illuminate\Support\Facades\Auth::id() ?? (\Illuminate\Support\Facades\Session::get('user')->id ?? null));
+        if (!$post->exists) {
+            $post->created_by = $adminId;
+            $post->author_id = $adminId;
+            $post->user_id = $adminId;
+        } else {
+            $post->created_by = $post->created_by ?: $adminId;
+            $post->author_id = $post->author_id ?: $adminId;
+            $post->user_id = $post->user_id ?: $adminId;
+        }
+
+        // Snapshot author details to preserve historical attribution
+        if ($user && $user->authorProfile) {
+            $profile = $user->authorProfile;
+            $post->author_name = $profile->full_name;
+            $post->author_title = $profile->title;
+            $post->author_bio = $profile->bio;
+            $post->author_avatar = $profile->avatar;
+            $post->author_github = $profile->github_url;
+            $post->author_linkedin = $profile->linkedin_url;
+        } elseif ($user && empty($post->author_name)) {
+            $post->author_name = $user->name;
+        }
+
         $post->title = $request->title;
 
         $baseSlug = $request->filled('slug') ? Str::slug($request->slug) : Str::slug($request->title);

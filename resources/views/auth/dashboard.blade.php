@@ -431,21 +431,21 @@
                 </div>
 
                 <div class="saas-grid-3">
-                    <a href="{{ url('/tools/qr-generator') }}" class="tool-launch-card">
+                    <a href="{{ route('tools.qr-generator') }}" class="tool-launch-card">
                         <div class="tool-launch-icon"><i class="fas fa-qrcode"></i></div>
                         <div class="tool-launch-name">QR Architect</div>
                         <div class="tool-launch-desc">Custom high-res QR codes with SVG vectors and logo embedding.</div>
                         <div class="tool-launch-action">Launch Utility <i class="fas fa-arrow-right"></i></div>
                     </a>
 
-                    <a href="{{ url('/image-compressor') }}" class="tool-launch-card">
+                    <a href="{{ route('tools.image-compressor') }}" class="tool-launch-card">
                         <div class="tool-launch-icon"><i class="fas fa-compress-alt"></i></div>
                         <div class="tool-launch-name">Visual Forge</div>
                         <div class="tool-launch-desc">Client-side image compression up to 85% payload reduction.</div>
                         <div class="tool-launch-action">Launch Utility <i class="fas fa-arrow-right"></i></div>
                     </a>
 
-                    <a href="{{ url('/JSON-Alchemist') }}" class="tool-launch-card">
+                    <a href="{{ route('tools.json-alchemist') }}" class="tool-launch-card">
                         <div class="tool-launch-icon"><i class="fab fa-js"></i></div>
                         <div class="tool-launch-name">JSON Alchemist</div>
                         <div class="tool-launch-desc">Format, minify, and validate JSON data structures in real-time.</div>
@@ -526,13 +526,24 @@
                             <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Total Views</div>
                         </div>
                     </div>
-                    <div style="display:flex; gap: 10px; margin-top: 0.25rem;">
-                        <a href="{{ route('admin.blog.create') }}" class="saas-btn saas-btn-primary" style="flex:1; justify-content: center;">
-                            <i class="fas fa-plus-circle"></i> Create Post
-                        </a>
+                    <div style="display:flex; gap: 10px; margin-top: 0.25rem; flex-wrap: wrap;">
+                        @if($user->canCreateBlogs())
+                            <a href="{{ route('admin.blog.create') }}" class="saas-btn saas-btn-primary" style="flex:1; justify-content: center;">
+                                <i class="fas fa-plus-circle"></i> Create Post
+                            </a>
+                        @else
+                            <button class="saas-btn saas-btn-glass" style="flex:1; justify-content: center; opacity: 0.5; cursor: not-allowed;" title="Blog creation disabled for your account" disabled>
+                                <i class="fas fa-ban"></i> Post Creation Disabled
+                            </button>
+                        @endif
                         <a href="{{ route('admin.categories.index') }}" class="saas-btn saas-btn-glass" style="flex:1; justify-content: center;">
                             <i class="fas fa-folder-tree"></i> Manage Categories
                         </a>
+                        @if($user->isSuperAdmin())
+                            <a href="{{ route('admin.users.index') }}" class="saas-btn saas-btn-glass" style="flex:1; justify-content: center; border-color: rgba(168, 85, 247, 0.4);">
+                                <i class="fas fa-users-cog text-purple"></i> Admin Management
+                            </a>
+                        @endif
                     </div>
                 </div>
 

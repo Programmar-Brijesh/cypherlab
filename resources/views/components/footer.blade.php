@@ -13,6 +13,7 @@
             <a href="{{ route('blog.index') }}" class="text-white-50 me-3 small">Blog</a>
             <a href="{{ route('privacy') }}" class="text-white-50 me-3 small">Privacy Policy</a>
             <a href="{{ route('terms') }}" class="text-white-50 me-3 small">Terms of Service</a>
+            <a href="{{ route('editorial.policy') }}" class="text-white-50 me-3 small">Editorial Policy</a>
             <a href="{{ route('contact') }}" class="text-white-50 small">Contact</a>
         </div>
     </div>

@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'PDF Watermark - Add Text/Image Watermark to PDF | CypherLabs')
-@section('meta_description', 'Add text or image watermarks to PDF files. Customize opacity, rotation, position & page range. Free online tool.')
+@section('title', 'Free Online PDF Watermark Generator – Add Text or Stamp to PDF | CypherLab')
+@section('meta_description', 'Add text or image watermarks to PDF files. Customize opacity, rotation, position & page range. Free online tool by CypherLab.')
+@section('canonical', route('pdf.watermark'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Watermark Generator (PDF Werkstatt)', 'Add custom text or image watermarks to PDF files with opacity and angle controls.', route('pdf.watermark')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'PDF Tools' => route('pdf.tools'),
+    'PDF Watermark' => route('pdf.watermark'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-watermark.faqs')) !!}
+@endpush
 
 @section('content')
 <style>
@@ -278,7 +289,7 @@
         <div class="tool-box">
             <div class="section-title-wrapper">
                 <span class="section-icon">💧</span>
-                <h2 class="section-title">PDF Watermark</h2>
+                <h1 class="section-title">Free Online PDF Watermark Generator</h1>
             </div>
 
             <div id="uploadZone" class="upload-zone">

@@ -20,6 +20,14 @@ class BlogBuilderPost extends Model
     // Mass assignable attributes
     protected $fillable = [
         'user_id',
+        'created_by',
+        'author_id',
+        'author_name',
+        'author_title',
+        'author_bio',
+        'author_avatar',
+        'author_github',
+        'author_linkedin',
         'title',
         'slug',
         'category_id',
@@ -60,6 +68,18 @@ class BlogBuilderPost extends Model
         }
 
         return asset('uploads/blog/' . $this->featured_image);
+    }
+
+    /**
+     * Get featured image alt text from settings or fallback to post title.
+     */
+    public function getFeaturedImageAltAttribute(): string
+    {
+        if (is_array($this->settings) && !empty($this->settings['alt_text'])) {
+            return (string) $this->settings['alt_text'];
+        }
+
+        return (string) $this->title;
     }
 
     public function getEstimatedReadingTimeAttribute(): int
@@ -179,7 +199,7 @@ class BlogBuilderPost extends Model
         $scheme = strtolower($parsed['scheme'] ?? '');
 
         if (in_array($host, ['cypherlab.in', 'www.cypherlab.in', 'localhost', '127.0.0.1'], true)) {
-            if (Str::startsWith($path, '/image-compressor') || !Str::startsWith($path, ['/blog/', '/article/'])) {
+            if (Str::startsWith($path, ['/image-compressor', '/tools/']) || !Str::startsWith($path, ['/blog/', '/article/'])) {
                 return [
                     'status' => 'tool_reference',
                     'is_valid' => false,
@@ -234,10 +254,89 @@ class BlogBuilderPost extends Model
 
     /**
      * Relationship: A post belongs to a user (author).
+     * Prefers author_id, falls back to legacy user_id.
      */
     public function author(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');
+        $foreignKey = $this->author_id ? 'author_id' : 'user_id';
+        return $this->belongsTo(User::class, $foreignKey)->withDefault(function ($user, $post) {
+            $user->name = $post->author_name ?? config('site.developer.name', 'Brijesh Verma');
+        });
+    }
+
+    /**
+     * Relationship: A post belongs to the user who created it.
+     */
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by')->withDefault();
+    }
+
+    /**
+     * Display author name: historical snapshot -> profile -> user model -> site fallback.
+     */
+    public function getAuthorDisplayNameAttribute(): string
+    {
+        if (!empty($this->author_name)) {
+            return $this->author_name;
+        }
+
+        if ($this->author && $this->author->authorProfile && !empty($this->author->authorProfile->full_name)) {
+            return $this->author->authorProfile->full_name;
+        }
+
+        return $this->author->name ?? config('site.developer.name', 'Brijesh Verma');
+    }
+
+    /**
+     * Display author title: historical snapshot -> profile -> site fallback.
+     */
+    public function getAuthorDisplayTitleAttribute(): string
+    {
+        if (!empty($this->author_title)) {
+            return $this->author_title;
+        }
+
+        if ($this->author && $this->author->authorProfile && !empty($this->author->authorProfile->title)) {
+            return $this->author->authorProfile->title;
+        }
+
+        return config('site.developer.title', 'Full-Stack Software Engineer & Technical Author');
+    }
+
+    /**
+     * Display author bio: historical snapshot -> profile -> site fallback.
+     */
+    public function getAuthorDisplayBioAttribute(): string
+    {
+        if (!empty($this->author_bio)) {
+            return $this->author_bio;
+        }
+
+        if ($this->author && $this->author->authorProfile && !empty($this->author->authorProfile->bio)) {
+            return $this->author->authorProfile->bio;
+        }
+
+        return config('site.developer.bio', 'Full-Stack Software Engineer and technical content creator dedicated to building fast, private, and accessible developer software.');
+    }
+
+    /**
+     * Display author avatar URL: historical snapshot -> profile -> null.
+     */
+    public function getAuthorDisplayAvatarAttribute(): ?string
+    {
+        if (!empty($this->author_avatar)) {
+            if (Str::startsWith($this->author_avatar, ['http://', 'https://', '/'])) {
+                return $this->author_avatar;
+            }
+            return asset('uploads/authors/' . $this->author_avatar);
+        }
+
+        if ($this->author && $this->author->authorProfile && !empty($this->author->authorProfile->avatar)) {
+            return $this->author->authorProfile->avatar_url;
+        }
+
+        return null;
     }
 
     /**

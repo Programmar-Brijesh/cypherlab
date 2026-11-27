@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'OCR PDF Reader Studio – Extract Text from PDFs & Images | CypherLabs')
+@section('title', 'Free Online PDF OCR Reader – Extract Text from Scanned PDFs | CypherLab')
 @section('meta_description', 'Extract 95%+ accurate text from PDF documents and scanned images online. Multi-language support, page-by-page extraction, copy text & download TXT.')
+@section('canonical', route('pdf.ocr'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF OCR Reader & Text Extractor (PDF Werkstatt)', 'Extract 95%+ accurate text from PDF documents and scanned images online.', route('pdf.ocr')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'PDF Tools' => route('pdf.tools'),
+    'PDF OCR' => route('pdf.ocr'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-ocr.faqs')) !!}
+@endpush
 
 @section('content')
 
@@ -366,7 +377,7 @@
                 <i class="fas fa-search me-1"></i> OCR READER STUDIO
             </div>
             <h1 class="ocr-hero-title">
-                Extract Text from <span class="grad-text">PDFs & Scans</span>
+                Free Online <span class="grad-text">PDF OCR Reader</span>
             </h1>
             <p class="ocr-hero-sub">
                 Extract 95%+ accurate searchable text from PDF documents and scanned images with zero software installation required.

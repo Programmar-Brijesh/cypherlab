@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'PDF to Word (DOCX) Converter - CypherLabs')
-@section('meta_description', 'Convert PDF files to editable Word (DOCX) documents online. Free, fast, and secure. No email required.')
+@section('title', 'Free Online PDF to Word Converter – Convert PDF to DOCX | CypherLab')
+@section('meta_description', 'Convert PDF files to editable Word (DOCX) documents online. Fast, layout-preserved, secure & free tool by CypherLab.')
+@section('canonical', route('pdf.to-word'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF to Word Converter (PDF Werkstatt)', 'Convert PDF documents to editable DOCX Word files with layout formatting preserved.', route('pdf.to-word')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'PDF Tools' => route('pdf.tools'),
+    'PDF to Word' => route('pdf.to-word'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-to-word.faqs')) !!}
+@endpush
 
 @section('content')
 <style>
@@ -230,7 +241,7 @@
         <div class="tool-box">
             <div class="section-title-wrapper">
                 <span class="section-icon">📄➡️📝</span>
-                <h2 class="section-title">PDF to Word Converter</h2>
+                <h1 class="section-title">Free Online PDF to Word Converter</h1>
             </div>
 
             <div id="uploadZone" class="upload-zone">

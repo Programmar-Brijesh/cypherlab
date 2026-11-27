@@ -482,7 +482,7 @@
         <div class="saas-hero-grid"></div>
         <div class="saas-hero-content">
             <div class="saas-badge">
-                <span class="pulse-dot"></span> CYPHERLABS UTILITY SUITE's
+                <span class="pulse-dot"></span> CYPHERLAB UTILITY SUITE
             </div>
             <h1 class="saas-hero-title">
                 Empower Your Workflow with <span class="grad-text">Developer Utilities</span>
@@ -536,7 +536,7 @@
     <div class="featured-tools-grid">
         <a href="{{ route('tools.qr-generator') }}" class="featured-tool-card" data-category="developer media" data-tags="qr code generator vector SVG logo">
             <div class="tool-icon-box"><i class="fas fa-qrcode"></i></div>
-            <h3 class="tool-card-title">QR Architect</h3>
+            <h3 class="tool-card-title">QR Code Generator <small style="display:block; font-size:0.75rem; color:var(--text-muted); font-weight:400;">QR Architect</small></h3>
             <p class="tool-card-desc">Create high-definition customizable QR codes with custom colors, logo embedding, and SVG/PNG vector exports.</p>
             <div class="tool-sub-tags">
                 <span class="sub-tag"><i class="fas fa-check me-1"></i>SVG Export</span>
@@ -548,7 +548,7 @@
 
         <a href="{{ route('tools.image-compressor') }}" class="featured-tool-card" data-category="media" data-tags="image compressor optimizer webp png jpg">
             <div class="tool-icon-box"><i class="fas fa-compress-alt"></i></div>
-            <h3 class="tool-card-title">Visual Forge</h3>
+            <h3 class="tool-card-title">Image Compressor <small style="display:block; font-size:0.75rem; color:var(--text-muted); font-weight:400;">Visual Forge</small></h3>
             <p class="tool-card-desc">Intelligent client-side image compression reducing payload size up to 85% while maintaining crisp fidelity.</p>
             <div class="tool-sub-tags">
                 <span class="sub-tag"><i class="fas fa-check me-1"></i>WebP / PNG</span>
@@ -560,7 +560,7 @@
 
         <a href="{{ route('tools.json-alchemist') }}" class="featured-tool-card" data-category="developer" data-tags="json formatter beautifier minifier validator">
             <div class="tool-icon-box"><i class="fab fa-js"></i></div>
-            <h3 class="tool-card-title">JSON Alchemist</h3>
+            <h3 class="tool-card-title">JSON Formatter & Validator <small style="display:block; font-size:0.75rem; color:var(--text-muted); font-weight:400;">JSON Alchemist</small></h3>
             <p class="tool-card-desc">Beautify, validate, format, and minify complex JSON data structures with real-time syntax highlighting.</p>
             <div class="tool-sub-tags">
                 <span class="sub-tag"><i class="fas fa-check me-1"></i>Beautify</span>
@@ -582,15 +582,15 @@
         <a href="{{ route('tools.qr-generator') }}" class="saas-tool-card" data-category="developer media" data-tags="qr generator code logo">
             <span class="mini-badge">QR</span>
             <div class="mini-icon"><i class="fas fa-qrcode"></i></div>
-            <h3 class="tool-card-title">QR Architect</h3>
-            <p class="tool-card-desc">Custom QR generator with SVG export</p>
+            <h3 class="tool-card-title">QR Code Generator</h3>
+            <p class="tool-card-desc">Custom vector QR code generator with SVG export</p>
             <div class="tool-card-action">Open Tool <i class="fas fa-arrow-right"></i></div>
         </a>
 
         <a href="{{ route('tools.image-compressor') }}" class="saas-tool-card" data-category="media" data-tags="image compressor webp">
             <span class="mini-badge">MEDIA</span>
             <div class="mini-icon"><i class="fas fa-file-image"></i></div>
-            <h3 class="tool-card-title">Visual Forge</h3>
+            <h3 class="tool-card-title">Image Compressor</h3>
             <p class="tool-card-desc">Compress WebP, PNG, JPG images</p>
             <div class="tool-card-action">Open Tool <i class="fas fa-arrow-right"></i></div>
         </a>
@@ -598,7 +598,7 @@
         <a href="{{ route('tools.json-alchemist') }}" class="saas-tool-card" data-category="developer" data-tags="json formatter beautifier">
             <span class="mini-badge">DEV</span>
             <div class="mini-icon"><i class="fas fa-code"></i></div>
-            <h3 class="tool-card-title">JSON Alchemist</h3>
+            <h3 class="tool-card-title">JSON Formatter</h3>
             <p class="tool-card-desc">Format & validate JSON schemas</p>
             <div class="tool-card-action">Open Tool <i class="fas fa-arrow-right"></i></div>
         </a>
@@ -606,7 +606,7 @@
         <a href="{{ route('tools.password-generator') }}" class="saas-tool-card" data-category="security" data-tags="password generator vault cipher">
             <span class="mini-badge">SECURITY</span>
             <div class="mini-icon"><i class="fas fa-lock"></i></div>
-            <h3 class="tool-card-title">Vault Key</h3>
+            <h3 class="tool-card-title">Password Generator</h3>
             <p class="tool-card-desc">Generate cryptographically secure passwords</p>
             <div class="tool-card-action">Open Tool <i class="fas fa-arrow-right"></i></div>
         </a>
@@ -614,7 +614,7 @@
         <a href="{{ route('tools.base64-vanguard') }}" class="saas-tool-card" data-category="developer" data-tags="base64 encoder decoder string">
             <span class="mini-badge">DEV</span>
             <div class="mini-icon"><i class="fas fa-exchange-alt"></i></div>
-            <h3 class="tool-card-title">Base64 Vanguard</h3>
+            <h3 class="tool-card-title">Base64 Converter</h3>
             <p class="tool-card-desc">Encode & decode strings or files</p>
             <div class="tool-card-action">Open Tool <i class="fas fa-arrow-right"></i></div>
         </a>
@@ -622,7 +622,7 @@
         <a href="{{ route('tools.case-alchemy') }}" class="saas-tool-card" data-category="developer" data-tags="case converter uppercase camelcase">
             <span class="mini-badge">TEXT</span>
             <div class="mini-icon"><i class="fas fa-text-height"></i></div>
-            <h3 class="tool-card-title">Case Alchemy</h3>
+            <h3 class="tool-card-title">Case Converter</h3>
             <p class="tool-card-desc">Transform uppercase, camelCase, snake_case</p>
             <div class="tool-card-action">Open Tool <i class="fas fa-arrow-right"></i></div>
         </a>
@@ -630,7 +630,7 @@
         <a href="{{ route('tools.chromatic-studio') }}" class="saas-tool-card" data-category="developer media" data-tags="color converter hex rgb hsl">
             <span class="mini-badge">COLOR</span>
             <div class="mini-icon"><i class="fas fa-palette"></i></div>
-            <h3 class="tool-card-title">Chromatic Studio</h3>
+            <h3 class="tool-card-title">Color Studio</h3>
             <p class="tool-card-desc">Convert HEX, RGB, HSL color palettes</p>
             <div class="tool-card-action">Open Tool <i class="fas fa-arrow-right"></i></div>
         </a>
@@ -638,16 +638,16 @@
         <a href="{{ route('tools.uri-envoy') }}" class="saas-tool-card" data-category="developer" data-tags="url encoder uri envoy">
             <span class="mini-badge">URL</span>
             <div class="mini-icon"><i class="fas fa-link"></i></div>
-            <h3 class="tool-card-title">URI Envoy</h3>
+            <h3 class="tool-card-title">URL Converter</h3>
             <p class="tool-card-desc">Encode & decode URLs safely</p>
             <div class="tool-card-action">Open Tool <i class="fas fa-arrow-right"></i></div>
         </a>
 
-        <a href="/" class="saas-tool-card" data-category="pdf" data-tags="pdf tools merge split compress document">
+        <a href="{{ route('pdf.tools') }}" class="saas-tool-card" data-category="pdf" data-tags="pdf tools merge split compress document">
             <span class="mini-badge">PDF</span>
             <div class="mini-icon"><i class="fas fa-file-pdf"></i></div>
-            <h3 class="tool-card-title">PDF Werkstatt</h3>
-            <p class="tool-card-desc">Merge, split & compress PDF files</p>
+            <h3 class="tool-card-title">PDF Utilities Suite</h3>
+            <p class="tool-card-desc">Merge, split, convert & compress PDF files</p>
             <div class="tool-card-action">Open Tool <i class="fas fa-arrow-right"></i></div>
         </a>
     </div>

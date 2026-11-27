@@ -1,7 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Case Alchemy – Smart Text Case Converter Studio | CypherLabs')
-@section('meta_description', 'Convert text case instantly: UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, snake_case, and alternate case. 100% private.')
+@section('title', 'Free Online Text Case Converter – camelCase, snake_case & Title Case | CypherLab')
+@section('meta_description', 'Convert text case instantly online: UPPERCASE, lowercase, Title Case, camelCase, kebab-case, and snake_case. 100% private tool by CypherLab.')
+@section('canonical', route('tools.case-alchemy'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online Text Case Converter (Case Alchemy)', 'Convert text case instantly online: UPPERCASE, lowercase, Title Case, camelCase, kebab-case, and snake_case.', route('tools.case-alchemy')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'Tools' => route('home'),
+    'Case Alchemy' => route('tools.case-alchemy'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema([
+    'What text transformations are available?' => 'UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, snake_case, and Alternating case.',
+    'Is there any character limit?' => 'No! Thousands of lines of text can be converted instantly in memory.'
+]) !!}
+@endpush
 
 @section('content')
 
@@ -335,7 +349,7 @@
                 <i class="fas fa-wand-magic me-1"></i> CASE ALCHEMY STUDIO
             </div>
             <h1 class="case-hero-title">
-                Smart Text <span class="grad-text">Case Converter</span>
+                Free Online <span class="grad-text">Text Case Converter</span>
             </h1>
             <p class="case-hero-sub">
                 Convert raw text instantly across 8 developer case modes: UPPERCASE, lowercase, Title Case, camelCase, kebab-case, snake_case, and more.

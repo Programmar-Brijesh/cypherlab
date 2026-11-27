@@ -1,7 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Chromatic Studio – Website Color & Theme Intelligence Studio | CypherLabs')
-@section('meta_description', 'Generate website color schemes, premium UI themes, Tailwind tokens, and CSS gradients based on custom colors or website categories. 100% private & client-side.')
+@section('title', 'Free HTML Color Picker & CSS Palette Studio – Hex, RGB & Gradients | CypherLab')
+@section('meta_description', 'Generate website color schemes, premium UI themes, Tailwind tokens, and CSS gradients with our free HTML color picker. 100% private tool by CypherLab.')
+@section('canonical', route('tools.chromatic-studio'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free HTML Color Picker & CSS Palette Studio (Chromatic Studio)', 'Generate website color schemes, premium UI themes, Tailwind tokens, and CSS gradients based on custom colors or categories.', route('tools.chromatic-studio')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'Tools' => route('home'),
+    'Chromatic Studio' => route('tools.chromatic-studio'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema([
+    'Can I export Tailwind CSS tokens?' => 'Yes! Chromatic Studio generates ready-to-copy Tailwind color configuration blocks.',
+    'Is it free to use?' => 'Yes, 100% free with unlimited export options.'
+]) !!}
+@endpush
 
 @section('content')
 
@@ -417,7 +431,7 @@
                 <i class="fas fa-palette me-1"></i> CHROMATIC STUDIO AI
             </div>
             <h1 class="chroma-hero-title">
-                Website Color & <span class="grad-text">Theme Intelligence Studio</span>
+                Free HTML <span class="grad-text">Color Picker & CSS Palette Studio</span>
             </h1>
             <p class="chroma-hero-sub">
                 Select your custom brand color OR click your website category to instantly generate production-ready UI schemes, gradients, and CSS tokens.

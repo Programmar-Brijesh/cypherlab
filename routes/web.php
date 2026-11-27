@@ -30,6 +30,10 @@ Route::get('/terms', function () {
     return view('pages.terms');
 })->name('terms');
 
+Route::get('/editorial-policy', function () {
+    return view('pages.editorial-policy');
+})->name('editorial.policy');
+
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Redirect /blog/create to admin create route (guarded by admin middleware)
@@ -44,15 +48,38 @@ Route::get('/blog/tag/{slug}', [BlogController::class, 'tag'])->name('blog.tag')
 Route::get('/blog/archive/{year}/{month?}', [BlogController::class, 'archive'])->name('blog.archive');
 Route::get('/blog/{slug}', [BlogpostController::class, 'show'])->name('blog.show');
 
-// Admin only routes for creating & saving blogs
-Route::middleware(['auth', 'admin'])->prefix('admin/blog')->group(function () {
+// Admin only routes for creating & saving blogs (guarded by author.profile.complete)
+Route::middleware(['auth', 'admin', 'author.profile.complete'])->prefix('admin/blog')->group(function () {
     Route::get('/create', [DeveloperBlogController::class, 'create'])->name('admin.blog.create');
-    Route::get('/{id}/edit', [DeveloperBlogController::class, 'edit'])->name('admin.blog.edit');
-    Route::delete('/{id}', [DeveloperBlogController::class, 'destroy'])->name('admin.blog.destroy');
     Route::post('/autosave', [DeveloperBlogController::class, 'autoSave'])->name('admin.blog.autosave');
     Route::post('/save', [BlogpostController::class, 'save'])->name('admin.blog.save');
     Route::post('/store', [BlogController::class, 'store'])->name('blog.store');
     Route::post('/upload-image', [DeveloperBlogController::class, 'uploadImage'])->name('admin.blog.upload_image');
+});
+
+// Admin routes for editing & deleting existing blogs
+Route::middleware(['auth', 'admin'])->prefix('admin/blog')->group(function () {
+    Route::get('/{id}/edit', [DeveloperBlogController::class, 'edit'])->name('admin.blog.edit');
+    Route::delete('/{id}', [DeveloperBlogController::class, 'destroy'])->name('admin.blog.destroy');
+});
+
+// Admin Author Profile Management
+Route::middleware(['auth', 'admin'])->prefix('admin/profile')->group(function () {
+    Route::get('/', [\App\Http\Controllers\Admin\AdminProfileController::class, 'edit'])->name('admin.profile.edit');
+    Route::post('/', [\App\Http\Controllers\Admin\AdminProfileController::class, 'update'])->name('admin.profile.update');
+    Route::get('/all', [\App\Http\Controllers\Admin\AdminProfileController::class, 'index'])->name('admin.profile.index');
+    Route::get('/{id}', [\App\Http\Controllers\Admin\AdminProfileController::class, 'edit'])->name('admin.profile.show');
+    Route::post('/{id}', [\App\Http\Controllers\Admin\AdminProfileController::class, 'update'])->name('admin.profile.update_admin');
+});
+
+// Super Admin Multi-Admin Management
+Route::middleware(['auth', 'admin'])->prefix('admin/users')->group(function () {
+    Route::get('/', [\App\Http\Controllers\Admin\AdminManagementController::class, 'index'])->name('admin.users.index');
+    Route::get('/create', [\App\Http\Controllers\Admin\AdminManagementController::class, 'create'])->name('admin.users.create');
+    Route::post('/', [\App\Http\Controllers\Admin\AdminManagementController::class, 'store'])->name('admin.users.store');
+    Route::get('/{id}/edit', [\App\Http\Controllers\Admin\AdminManagementController::class, 'edit'])->name('admin.users.edit');
+    Route::post('/{id}', [\App\Http\Controllers\Admin\AdminManagementController::class, 'update'])->name('admin.users.update');
+    Route::post('/{id}/toggle', [\App\Http\Controllers\Admin\AdminManagementController::class, 'togglePermission'])->name('admin.users.toggle');
 });
 
 // Admin Category Management
@@ -79,43 +106,122 @@ Route::get('/article/{slug}', function (\Illuminate\Http\Request $request, strin
 
 
 
-// routes/web.php
-
-Route::get('/tools/qr-generator', function () {
-    return view('tools.qr.qr-generator');
-})->name('tools.qr-generator');
-
-Route::get('/image-compressor', function () {
-    return view('tools.image-compressor.image-compressor');
-})->name('tools.image-compressor');
-
-Route::get('/JSON-Alchemist', function () {
-    return view('tools.JSON-Alchemist.JSON-Alchemist');
-})->name('tools.json-alchemist');
-
-Route::get('/password-generator', function () {
-    return view('tools.password-generator.password-generator');
-})->name('tools.password-generator');
-
-Route::get('/tools/password-generator', function () {
-    return view('tools.password-generator.password-generator');
+/*
+|--------------------------------------------------------------------------
+| Legacy Developer Tools Redirects (HTTP 301 Permanent Consolidation)
+|--------------------------------------------------------------------------
+*/
+// Legacy root-level tool paths
+Route::get('/image-compressor', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.image-compressor') . ($q ? '?' . $q : ''), 301);
 });
 
-Route::get('/Base64-Vanguard', function () {
-    return view('tools.Base64-Vanguard.Base64-Vanguard');
-})->name('tools.base64-vanguard');
+Route::get('/JSON-Alchemist', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.json-alchemist') . ($q ? '?' . $q : ''), 301);
+});
 
-Route::get('/Case-Alchemy', function () {
-    return view('tools.Case-Alchemy.Case-Alchemy');
-})->name('tools.case-alchemy');
+Route::get('/password-generator', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.password-generator') . ($q ? '?' . $q : ''), 301);
+});
 
-Route::get('/Chromatic-Studio', function () {
-    return view('tools.Chromatic-Studio.Chromatic-Studio');
-})->name('tools.chromatic-studio');
+Route::get('/Base64-Vanguard', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.base64-vanguard') . ($q ? '?' . $q : ''), 301);
+});
 
-Route::get('/URI-Envoy', function () {
-    return view('tools.URI-Envoy.URI-Envoy');
-})->name('tools.uri-envoy');
+Route::get('/Case-Alchemy', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.case-alchemy') . ($q ? '?' . $q : ''), 301);
+});
+
+Route::get('/Chromatic-Studio', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.chromatic-studio') . ($q ? '?' . $q : ''), 301);
+});
+
+Route::get('/URI-Envoy', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.uri-envoy') . ($q ? '?' . $q : ''), 301);
+});
+
+// Legacy mixed-case paths under /tools/
+Route::get('/tools/JSON-Alchemist', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.json-alchemist') . ($q ? '?' . $q : ''), 301);
+});
+
+Route::get('/tools/Base64-Vanguard', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.base64-vanguard') . ($q ? '?' . $q : ''), 301);
+});
+
+Route::get('/tools/Case-Alchemy', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.case-alchemy') . ($q ? '?' . $q : ''), 301);
+});
+
+Route::get('/tools/Chromatic-Studio', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.chromatic-studio') . ($q ? '?' . $q : ''), 301);
+});
+
+Route::get('/tools/URI-Envoy', function (\Illuminate\Http\Request $request) {
+    $q = $request->server->get('QUERY_STRING') ?: $request->getQueryString();
+    return redirect(route('tools.uri-envoy') . ($q ? '?' . $q : ''), 301);
+});
+
+/*
+|--------------------------------------------------------------------------
+| Developer Tools (Standardized Lowercase /tools/{slug} Architecture)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('tools')->name('tools.')->group(function () {
+    Route::get('/qr-generator', function () {
+        return view('tools.qr.qr-generator');
+    })->name('qr-generator');
+
+    Route::get('/image-compressor', function () {
+        return view('tools.image-compressor.image-compressor');
+    })->name('image-compressor');
+
+    Route::get('/json-alchemist', function () {
+        return view('tools.JSON-Alchemist.JSON-Alchemist');
+    })->name('json-alchemist');
+
+    Route::get('/password-generator', function () {
+        return view('tools.password-generator.password-generator');
+    })->name('password-generator');
+
+    Route::get('/base64-vanguard', function () {
+        return view('tools.Base64-Vanguard.Base64-Vanguard');
+    })->name('base64-vanguard');
+
+    Route::get('/case-alchemy', function () {
+        return view('tools.Case-Alchemy.Case-Alchemy');
+    })->name('case-alchemy');
+
+    Route::get('/chromatic-studio', function () {
+        return view('tools.Chromatic-Studio.Chromatic-Studio');
+    })->name('chromatic-studio');
+
+    Route::get('/uri-envoy', function () {
+        return view('tools.URI-Envoy.URI-Envoy');
+    })->name('uri-envoy');
+
+    // Programmatic Developer Tools (SEO Landing Pages)
+    Route::get('/base64-image-encoder', [\App\Http\Controllers\ProgrammaticToolController::class, 'show'])->defaults('slug', 'base64-image-encoder')->name('base64-image-encoder');
+    Route::get('/base64-decoder-utf8', [\App\Http\Controllers\ProgrammaticToolController::class, 'show'])->defaults('slug', 'base64-decoder-utf8')->name('base64-decoder-utf8');
+    Route::get('/url-safe-base64', [\App\Http\Controllers\ProgrammaticToolController::class, 'show'])->defaults('slug', 'url-safe-base64')->name('url-safe-base64');
+    Route::get('/json-to-typescript-interface', [\App\Http\Controllers\ProgrammaticToolController::class, 'show'])->defaults('slug', 'json-to-typescript-interface')->name('json-to-typescript-interface');
+    Route::get('/json-validator-rfc8259', [\App\Http\Controllers\ProgrammaticToolController::class, 'show'])->defaults('slug', 'json-validator-rfc8259')->name('json-validator-rfc8259');
+    Route::get('/json-escape-string', [\App\Http\Controllers\ProgrammaticToolController::class, 'show'])->defaults('slug', 'json-escape-string')->name('json-escape-string');
+
+    // Dynamic routing fallback for programmatic tools & 404 for invalid tool slugs
+    Route::get('/{slug}', [\App\Http\Controllers\ProgrammaticToolController::class, 'show'])->name('programmatic.show');
+});
 
 
 

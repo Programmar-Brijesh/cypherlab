@@ -25,8 +25,9 @@ class SitemapController extends Controller
             ['route' => 'about', 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['route' => 'blog.index', 'priority' => '0.9', 'changefreq' => 'daily'],
             ['route' => 'privacy', 'priority' => '0.5', 'changefreq' => 'monthly'],
-            ['route' => 'contact', 'priority' => '0.6', 'changefreq' => 'monthly'],
             ['route' => 'terms', 'priority' => '0.5', 'changefreq' => 'monthly'],
+            ['route' => 'editorial.policy', 'priority' => '0.5', 'changefreq' => 'monthly'],
+            ['route' => 'contact', 'priority' => '0.6', 'changefreq' => 'monthly'],
         ];
 
         foreach ($staticRoutes as $item) {
@@ -91,7 +92,25 @@ class SitemapController extends Controller
             }
         }
 
-        // 4. Published Blog Posts (Dynamic from database)
+        // 4. Programmatic SEO Developer Tool Pages (from config/programmatic_tools.php)
+        $programmaticTools = config('programmatic_tools', []);
+        foreach ($programmaticTools as $pTool) {
+            $routeName = $pTool['route_name'] ?? null;
+            if ($routeName && Route::has($routeName)) {
+                $loc = $this->resolveCanonicalUrl(route($routeName));
+                if (!isset($addedLocations[$loc])) {
+                    $urls[] = [
+                        'loc' => $loc,
+                        'lastmod' => $nowIso,
+                        'changefreq' => 'weekly',
+                        'priority' => '0.8',
+                    ];
+                    $addedLocations[$loc] = true;
+                }
+            }
+        }
+
+        // 5. Published Blog Posts (Dynamic from database)
         try {
             $posts = BlogBuilderPost::where('status', 'published')
                 ->whereNull('deleted_at')

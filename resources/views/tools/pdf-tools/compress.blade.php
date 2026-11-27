@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'PDF Compressor - Reduce PDF File Size | CypherLabs')
-@section('meta_description', 'Compress PDF files with low/medium/high compression or target a specific file size. Preview before download.')
+@section('title', 'Free Online PDF Compressor – Reduce PDF File Size | CypherLab')
+@section('meta_description', 'Compress PDF files online with low, medium, or high compression levels. Reduce file size for email sharing. 100% free tool by CypherLab.')
+@section('canonical', route('pdf.compress'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Compressor (PDF Werkstatt)', 'Reduce PDF file size with adjustable compression levels while preserving document readability.', route('pdf.compress')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'PDF Tools' => route('pdf.tools'),
+    'PDF Compressor' => route('pdf.compress'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-compress.faqs')) !!}
+@endpush
 
 @section('content')
 <style>
@@ -41,7 +52,7 @@
         <div class="tool-box">
             <div class="section-title-wrapper">
                 <span class="section-icon">🗜️</span>
-                <h2 class="section-title">PDF Compressor</h2>
+                <h1 class="section-title">Free Online PDF Compressor</h1>
             </div>
 
             <div id="uploadZone" class="upload-zone">

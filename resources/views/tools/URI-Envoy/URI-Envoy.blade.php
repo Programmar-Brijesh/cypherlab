@@ -1,7 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'URI Envoy – Enterprise URL & URI Engineering Studio | CypherLabs')
-@section('meta_description', 'Encode, decode, parse, validate, clean tracking parameters, batch process URLs, and generate API code snippets. 100% private & client-side.')
+@section('title', 'Free Online URL Encoder & Decoder – Parameter Inspector | CypherLab')
+@section('meta_description', 'Encode, decode, parse, validate, clean tracking parameters, batch process URLs, and generate API code snippets. 100% private client-side tool by CypherLab.')
+@section('canonical', route('tools.uri-envoy'))
+
+@push('schema')
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online URL Encoder & Decoder (URI Envoy)', 'Encode, decode, parse, validate, clean tracking parameters, batch process URLs, and generate API code snippets.', route('tools.uri-envoy')) !!}
+{!! \App\Services\SeoService::generateBreadcrumbSchema([
+    'Home' => route('home'),
+    'Tools' => route('home'),
+    'URI Envoy' => route('tools.uri-envoy'),
+]) !!}
+{!! \App\Services\SeoService::generateFaqSchema([
+    'What does URL encoding do?' => 'URL encoding converts characters into format that can be safely transmitted over the Internet.',
+    'Can I strip UTM tracking tags from URLs?' => 'Yes, URI Envoy includes an automated parameter cleaning inspector.'
+]) !!}
+@endpush
 
 @section('content')
 
@@ -314,7 +328,7 @@
                 <i class="fas fa-link me-1"></i> URI ENVOY STUDIO
             </div>
             <h1 class="uri-hero-title">
-                Enterprise URL & <span class="grad-text">URI Engineering Studio</span>
+                Free Online <span class="grad-text">URL Encoder & Decoder</span>
             </h1>
             <p class="uri-hero-sub">
                 Encode, decode, parse parameters, validate security, sanitize UTM tracking, generate QR codes, and export API snippets instantly.

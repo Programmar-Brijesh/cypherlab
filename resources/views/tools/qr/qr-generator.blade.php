@@ -1,10 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Free Online QR Code Generator – Custom Color & High-Res Export | CypherLab')
+@section('title', 'Free Online QR Code Generator – Custom Color & High-Res PNG Export | CypherLab')
 @section('meta_description', 'Generate custom high-resolution QR codes online with live color customization, error correction, and instant PNG export. 100% free & private client-side tool by CypherLab.')
+@section('canonical', route('tools.qr-generator'))
 
 @push('schema')
-{!! \App\Services\SeoService::generateSoftwareSchema('QR Architect - Free Online QR Code Generator', 'Generate custom high-resolution QR codes with live color customization, error correction, and instant PNG export.', route('tools.qr-generator')) !!}
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online QR Code Generator (QR Architect)', 'Generate custom high-resolution QR codes with live color customization, error correction, and instant PNG export.', route('tools.qr-generator')) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'Tools' => route('home'),
@@ -428,7 +429,7 @@
                 <i class="fas fa-qrcode"></i> VECTOR QR ARCHITECT SUITE
             </div>
             <h1 class="qr-hero-title">
-                Craft High-Performance <span class="grad-text">Custom QR Codes</span>
+                Free Online <span class="grad-text">QR Code Generator</span>
             </h1>
             <p class="qr-hero-sub">
                 Generate high-resolution customizable vector QR codes instantly. 100% private, client-side execution with real-time color styling and high-res PNG export.
@@ -755,7 +756,7 @@
 
         const link = document.createElement('a');
         link.href = dataUrl;
-        link.download = 'CypherLabs-qr.png';
+        link.download = 'cypherlab-qr.png';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);

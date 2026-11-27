@@ -1585,7 +1585,9 @@
         <div class="wx-post-meta">
             <div class="wx-meta-item">
                 <i class="far fa-user"></i>
-                <span>{{ $post->author->name ?? 'CypherLabs Team' }}</span>
+                <a href="{{ route('about') }}" class="text-decoration-none text-reset" title="View Author Profile ({{ $post->author_display_name }})">
+                    <span>{{ $post->author_display_name }}</span>
+                </a>
             </div>
             <div class="wx-meta-item">
                 <i class="far fa-calendar-alt"></i>
@@ -1605,7 +1607,7 @@
     <!-- FEATURED HERO IMAGE -->
     @if($post->featured_image_url)
     <div class="wx-featured-hero-container">
-        <img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}" class="wx-featured-hero-img">
+        <img src="{{ $post->featured_image_url }}" alt="{{ $post->featured_image_alt }}" class="wx-featured-hero-img">
     </div>
     @endif
 
@@ -1621,11 +1623,22 @@
             <!-- AUTHOR BIO FOOTER CARD -->
             <div class="wx-author-card">
                 <div class="wx-author-avatar">
-                    {{ strtoupper(substr($post->author->name ?? 'C', 0, 1)) }}
+                    <a href="{{ route('about') }}" class="text-white text-decoration-none d-flex align-items-center justify-content-center h-100 w-100" title="About {{ $post->author_display_name }}">
+                        @if($post->author_display_avatar)
+                            <img src="{{ $post->author_display_avatar }}" alt="{{ $post->author_display_name }}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                        @else
+                            {{ strtoupper(substr($post->author_display_name, 0, 1)) }}
+                        @endif
+                    </a>
                 </div>
                 <div class="wx-author-info">
-                    <h4>Written by {{ $post->author->name ?? 'CypherLabs Team' }}</h4>
-                    <p>Building high-performance web applications, developer tools, and modern web solutions at CypherLabs.</p>
+                    <h4>
+                        <a href="{{ route('about') }}" class="text-reset text-decoration-none" title="View Author Profile">
+                            Written by {{ $post->author_display_name }}
+                        </a>
+                    </h4>
+                    <p class="text-white-50 small mb-1"><strong>{{ $post->author_display_title }}</strong></p>
+                    <p>{{ $post->author_display_bio }}</p>
                 </div>
             </div>
         </main>
