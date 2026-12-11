@@ -1,17 +1,27 @@
 @extends('layouts.app')
 
+@php
+    $mergeFaqs = [
+        'Can I reorder PDF files before merging?' => 'Yes. After uploading two or more PDFs, use the drag handle on each file card to arrange the sequence in which the documents will be combined.',
+        'Can I reorder individual pages inside a single PDF?' => 'Reordering applies to entire PDF files in the merge queue rather than individual pages within a file. To extract or separate specific pages before merging, use our PDF Split tool first.',
+        'What are the file size and file count limits?' => 'Each uploaded PDF can be up to 50 MB (51,200 KB), and at least two PDFs are required to run a merge. While the interface does not impose a fixed file-count cap, total files and combined upload size in a single session are subject to server PHP upload and execution limits.',
+        'What happens if a PDF is encrypted, password-protected, or corrupted?' => 'Password-protected or damaged PDFs cannot be parsed by the merge engine and are skipped. If at least one other valid PDF is in the queue, those valid files will still merge; if none can be parsed, the merge returns an error.',
+        'Are my uploaded PDF files stored on the server?' => 'Uploaded PDFs are stored temporarily on the server under generated UUID filenames so the merge engine can process them. Once merging completes, the temporary source files are deleted and the merged output is removed after download delivery.',
+    ];
+@endphp
+
 @section('title', 'Free Online PDF Merger – Combine PDF Files Securely | CypherLab')
-@section('meta_description', 'Merge multiple PDF files into one clean document online. Reorder pages, drag & drop, and download instantly. 100% free & secure tool by CypherLab.')
+@section('meta_description', 'Combine multiple PDF files into one document online. Drag to set file order, rename your output, and download the merged PDF.')
 @section('canonical', route('pdf.merge'))
 
 @push('schema')
-{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Merger (PDF Werkstatt)', 'Combine multiple PDF files into one clean document with custom page reordering.', route('pdf.merge')) !!}
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Merger (PDF Werkstatt)', 'Combine multiple PDF files into one document with drag-and-drop file ordering.', route('pdf.merge')) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'PDF Tools' => route('pdf.tools'),
     'PDF Merger' => route('pdf.merge'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-merge.faqs')) !!}
+{!! \App\Services\SeoService::generateFaqSchema($mergeFaqs) !!}
 @endpush
 
 @section('content')
@@ -351,7 +361,7 @@
                 Free Online <span class="grad-text">PDF Merger</span>
             </h1>
             <p class="merge-hero-sub">
-                Drag & drop PDF files, reorder pages with grip handles, and merge documents in sub-seconds with zero data retention.
+                Upload two or more PDF files, drag to arrange their merge order, and combine them into a single downloadable PDF document.
             </p>
         </div>
 
@@ -405,77 +415,105 @@
 
         </div>
 
-        <!-- CONTENT SECTION 1: HOW TO USE -->
+        <!-- CONTENT SECTION 1: WHAT PDF MERGING DOES & USE CASES -->
         <div class="content-card">
-            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-map-signs" style="color:var(--neon-blue);"></i> How to Merge PDF Files in 3 Steps
-            </h3>
-            <p style="color:var(--text-muted); font-size:0.9rem;">Follow these simple steps to merge multiple PDF files into a single structured document:</p>
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.75rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-file-alt" style="color:var(--neon-blue);" aria-hidden="true"></i> What PDF Merging Does &amp; Practical Use Cases
+            </h2>
+            <p style="color:var(--text-muted); font-size:0.92rem; line-height:1.65; margin-bottom:1rem;">
+                PDF merging appends all pages from two or more separate PDF documents into a single sequential PDF file. Each imported page keeps its original dimensions and portrait or landscape orientation, making it straightforward to combine mixed-size reports, slides, and scanned pages into one file.
+            </p>
+            <div class="features-grid">
+                <div class="feature-item-box">
+                    <h3 style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.35rem;">Job &amp; Academic Applications</h3>
+                    <p style="color:var(--text-muted); font-size:0.84rem; line-height:1.55; margin:0;">Bundle a cover letter, resume, and portfolio or transcript PDFs into one ordered submission package.</p>
+                </div>
+                <div class="feature-item-box">
+                    <h3 style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.35rem;">Invoices &amp; Expense Reports</h3>
+                    <p style="color:var(--text-muted); font-size:0.84rem; line-height:1.55; margin:0;">Consolidate monthly receipts, purchase orders, and tax statements into a single archival PDF.</p>
+                </div>
+                <div class="feature-item-box">
+                    <h3 style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.35rem;">Multi-Part Deliverables</h3>
+                    <p style="color:var(--text-muted); font-size:0.84rem; line-height:1.55; margin:0;">Combine exported chapters, appendices, or scanned handouts without manually copy-pasting content.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT SECTION 2: STEP-BY-STEP GUIDE & FILE ORDERING -->
+        <div class="content-card">
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-map-signs" style="color:var(--neon-blue);" aria-hidden="true"></i> How to Merge PDF Files &amp; Set File Order
+            </h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">
+                Combine your documents in three steps. File ordering controls the sequence of entire PDFs in the queue; if you need to extract or separate specific pages from a document first, use <a href="{{ route('pdf.split') }}" style="color:var(--neon-blue);">PDF Split</a>.
+            </p>
 
             <div class="step-grid">
                 <div class="step-box">
                     <div class="step-number">1</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Select & Upload PDFs</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Drag and drop your PDF files into the upload box or click to select files from your desktop or device.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Upload 2+ PDF Files</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Drop `.pdf` files into the upload area or click to browse. Each file uploads to the temporary queue and shows a <strong>Ready</strong> badge once stored.</p>
                 </div>
                 <div class="step-box">
                     <div class="step-number">2</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Reorder & Organize</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Use the vertical grip handles to drag and arrange files in the exact sequence you want them to appear.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Arrange File Sequence</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Drag any file card by its grip handle (<i class="fas fa-grip-vertical" aria-hidden="true"></i>) to move it earlier or later in the merge order, or remove unwanted files with the trash icon.</p>
                 </div>
                 <div class="step-box">
                     <div class="step-number">3</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Merge & Download</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Click "Merge PDFs Now", customize your file name, and download your consolidated PDF instantly.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Merge, Rename &amp; Download</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Once at least two files are Ready, click <strong>Merge PDFs Now</strong>. Rename the output filename if needed and download the compiled PDF.</p>
                 </div>
             </div>
         </div>
 
-        <!-- CONTENT SECTION 2: WHY CHOOSE -->
+        <!-- CONTENT SECTION 3: SPECIFICATIONS, LIMITS & PRIVACY -->
         <div class="content-card">
-            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-rocket" style="color:var(--neon-cyan);"></i> Why Choose CypherLab PDF Merge Studio?
-            </h3>
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.75rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-sliders-h" style="color:var(--neon-cyan);" aria-hidden="true"></i> Supported Formats, Limits &amp; Processing Behavior
+            </h2>
 
             <div class="features-grid">
                 <div class="feature-item-box">
-                    <i class="fas fa-shield-alt" style="color:var(--neon-blue); font-size:1.3rem; margin-bottom:0.5rem;"></i>
-                    <h4 style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.3rem;">100% Privacy Guaranteed</h4>
-                    <p style="color:var(--text-muted); font-size:0.82rem; margin:0;">Your documents are processed securely and automatically deleted immediately after download.</p>
+                    <h3 style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.35rem;">Format &amp; Size Restrictions</h3>
+                    <p style="color:var(--text-muted); font-size:0.84rem; line-height:1.55; margin:0;">Accepts standard <code>.pdf</code> files (<code>application/pdf</code>) up to <strong>50 MB (51,200 KB) per file</strong>. Non-PDF files or oversized files are rejected before upload.</p>
                 </div>
                 <div class="feature-item-box">
-                    <i class="fas fa-bolt" style="color:var(--neon-cyan); font-size:1.3rem; margin-bottom:0.5rem;"></i>
-                    <h4 style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.3rem;">Sub-Second Speed</h4>
-                    <p style="color:var(--text-muted); font-size:0.82rem; margin:0;">High-performance PDF assembly engine handles large files without lag or memory loss.</p>
+                    <h3 style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.35rem;">File Count &amp; Server Bounds</h3>
+                    <p style="color:var(--text-muted); font-size:0.84rem; line-height:1.55; margin:0;">Requires a minimum of <strong>2 PDFs</strong>. The app has no fixed file-count limit, but large batches are constrained by PHP upload limits and server memory/execution time.</p>
                 </div>
                 <div class="feature-item-box">
-                    <i class="fas fa-layer-group" style="color:var(--neon-purple); font-size:1.3rem; margin-bottom:0.5rem;"></i>
-                    <h4 style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.3rem;">Zero Quality Loss</h4>
-                    <p style="color:var(--text-muted); font-size:0.82rem; margin:0;">Original document formatting, vector fonts, image resolutions, and tables remain perfectly intact.</p>
+                    <h3 style="font-size:0.95rem; font-weight:700; color:#ffffff; margin-bottom:0.35rem;">Temporary Server Processing</h3>
+                    <p style="color:var(--text-muted); font-size:0.84rem; line-height:1.55; margin:0;">Files upload over HTTPS to temporary UUID-named server storage for FPDI merging. Source temp files are deleted after merging, and the output PDF is deleted after download delivery.</p>
                 </div>
             </div>
         </div>
 
-        <!-- CONTENT SECTION 3: FAQS -->
+        <!-- CONTENT SECTION 4: LIMITATIONS & TROUBLESHOOTING -->
         <div class="content-card">
-            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-question-circle" style="color:var(--neon-blue);"></i> PDF Merge FAQs
-            </h3>
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.75rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-exclamation-triangle" style="color:var(--accent-gold);" aria-hidden="true"></i> Known Limitations &amp; Troubleshooting
+            </h2>
+            <ul style="color:var(--text-muted); font-size:0.88rem; line-height:1.7; padding-left:1.25rem; margin-bottom:0;">
+                <li style="margin-bottom:0.5rem;"><strong style="color:#ffffff;">Encrypted or password-protected PDFs:</strong> Files requiring an open password or using unsupported encryption cannot be parsed by the merge engine and are skipped. Decrypt the PDF before uploading.</li>
+                <li style="margin-bottom:0.5rem;"><strong style="color:#ffffff;">Corrupted or unsupported PDF streams:</strong> Damaged PDFs or files saved with newer object/cross-reference stream compression may fail to import. If one file fails while others succeed, the valid files still merge; if all fail, the tool reports <em>"No valid PDF files could be processed."</em></li>
+                <li style="margin-bottom:0.5rem;"><strong style="color:#ffffff;">Interactive forms, bookmarks &amp; signatures:</strong> Because pages are imported as static page templates, fillable AcroForm fields, document outline bookmarks, and cryptographic digital signatures are not preserved as interactive or signed objects.</li>
+                <li><strong style="color:#ffffff;">Merge button stays disabled:</strong> Confirm that at least two files show the green <strong>Ready</strong> status (not <em>Uploading</em> or <em>Failed</em>). If an upload fails due to size, compress or split the large file first (e.g., via <a href="{{ route('pdf.split') }}" style="color:var(--neon-blue);">PDF Split</a> or <a href="{{ route('pdf.tools') }}" style="color:var(--neon-blue);">PDF Tools</a>).</li>
+            </ul>
+        </div>
 
-            <details style="border-bottom:1px solid rgba(255,255,255,0.08); padding:0.85rem 0;">
-                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">How many PDF files can I merge at once?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">You can upload and merge as many PDF files as you need. There is no hard file count limit per merge session.</p>
-            </details>
+        <!-- CONTENT SECTION 5: FAQS -->
+        <div class="content-card">
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-question-circle" style="color:var(--neon-blue);" aria-hidden="true"></i> PDF Merge Frequently Asked Questions
+            </h2>
 
-            <details style="border-bottom:1px solid rgba(255,255,255,0.08); padding:0.85rem 0;">
-                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">Will merging PDFs affect the quality of my images?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">No. CypherLab PDF Merge preserves the exact resolution, embedded fonts, graphics, and structure of your original PDFs.</p>
+            @foreach($mergeFaqs as $question => $answer)
+            <details style="{{ !$loop->last ? 'border-bottom:1px solid rgba(255,255,255,0.08); ' : '' }}padding:0.85rem 0;">
+                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">{{ $question }}</summary>
+                <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; margin-top:0.5rem; margin-bottom:0;">{{ $answer }}</p>
             </details>
-
-            <details style="padding:0.85rem 0;">
-                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">Is it safe to merge confidential documents?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">Yes! All document handling is executed in encrypted runtime streams with strict zero permanent cloud logging.</p>
-            </details>
+            @endforeach
         </div>
 
     </div>

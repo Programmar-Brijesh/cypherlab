@@ -1,17 +1,26 @@
 @extends('layouts.app')
 
+@php
+    $splitFaqs = [
+        'How do I extract a single page from a PDF?' => 'Upload your PDF, select the Extract Pages tab, enter the page number (for example, 3), and click Split PDF Now to generate a single-page PDF.',
+        'Can I download extracted pages as a ZIP archive?' => 'Yes. After splitting, you can download each generated PDF individually (with optional renaming) or click Download All as ZIP to export all output files in split_files.zip.',
+        'Can I split password-protected PDFs?' => 'No. The server-side FPDI parser reads page structure on upload, so encrypted or password-protected PDFs must be unlocked before uploading.',
+        'How are uploaded and generated files handled?' => 'The original uploaded PDF is deleted once splitting completes. Generated split PDFs stay in a temporary session folder so you can download individual files or export a ZIP archive (the ZIP file is deleted after download).',
+    ];
+@endphp
+
 @section('title', 'Free Online PDF Splitter – Extract & Separate PDF Pages | CypherLab')
-@section('meta_description', 'Split PDF documents by page range, extract specific pages, or export as individual files online. Fast, secure & free tool by CypherLab.')
+@section('meta_description', 'Split PDF documents by page range, extract specific pages, split at intervals, or export 1 page per PDF online.')
 @section('canonical', route('pdf.split'))
 
 @push('schema')
-{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Splitter (PDF Werkstatt)', 'Split PDF documents by page ranges, extract specific pages, or export all pages.', route('pdf.split')) !!}
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Splitter (PDF Werkstatt)', 'Split PDF documents by page ranges, extract specific pages, split at intervals, or export 1 page per PDF.', route('pdf.split')) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'PDF Tools' => route('pdf.tools'),
     'PDF Splitter' => route('pdf.split'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-split.faqs')) !!}
+{!! \App\Services\SeoService::generateFaqSchema($splitFaqs) !!}
 @endpush
 
 @section('content')
@@ -339,7 +348,7 @@
                 Free Online <span class="grad-text">PDF Splitter</span>
             </h1>
             <p class="split-hero-sub">
-                Split PDF pages by custom range, extract specific pages, split at intervals, or export individual single-page PDFs instantly.
+                Split a PDF by page range, extract specific pages, divide at fixed intervals, or export each page as a separate PDF.
             </p>
         </div>
 
@@ -420,47 +429,60 @@
 
         </div>
 
-        <!-- CONTENT SECTION 1: HOW TO USE -->
+        <!-- CONTENT SECTION 1: HOW IT WORKS & SPLIT MODES -->
         <div class="content-card">
-            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-map-signs" style="color:var(--neon-blue);"></i> How to Split PDF Documents in 3 Steps
-            </h3>
-            <p style="color:var(--text-muted); font-size:0.9rem;">Follow these simple steps to extract and split pages from your PDF file:</p>
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-map-signs" style="color:var(--neon-blue);" aria-hidden="true"></i> How PDF Splitting Works
+            </h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">
+                PDF splitting reads a single <code>.pdf</code> file (up to <strong>50 MB</strong> / <code>51,200 KB</code>) and builds new PDF documents from the pages you select, preserving each page's original size and portrait or landscape orientation.
+            </p>
 
             <div class="step-grid">
                 <div class="step-box">
                     <div class="step-number">1</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Upload Target PDF</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Drag and drop your PDF document into the upload area or click to select from your device.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Upload Target PDF</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Drop a PDF into the upload box or click to browse. The tool detects the total page count before you choose a mode.</p>
                 </div>
                 <div class="step-box">
                     <div class="step-number">2</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Choose Split Mode</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Select Page Range (1-5), Extract Specific Pages (1,3,5), Interval Split (every 2 pages), or 1 Page Per PDF.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Choose Split Mode</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Pick <strong>Page Range</strong>, <strong>Extract Pages</strong>, <strong>Interval Split</strong>, or <strong>1 Page per PDF</strong>, then click <strong>Split PDF Now</strong>.</p>
                 </div>
                 <div class="step-box">
                     <div class="step-number">3</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Export & Download ZIP</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Download individual split files or export all extracted PDFs in one compressed ZIP package.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Download PDFs or ZIP</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Download any generated PDF individually (optionally renamed) or export all results together in <code>split_files.zip</code>.</p>
                 </div>
             </div>
         </div>
 
-        <!-- CONTENT SECTION 2: FAQS -->
+        <!-- CONTENT SECTION 2: MODES, LIMITS & TROUBLESHOOTING -->
         <div class="content-card">
-            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-question-circle" style="color:var(--neon-blue);"></i> PDF Split FAQs
-            </h3>
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.75rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-sliders-h" style="color:var(--neon-cyan);" aria-hidden="true"></i> Split Modes, Limits &amp; Troubleshooting
+            </h2>
+            <ul style="color:var(--text-muted); font-size:0.88rem; line-height:1.7; padding-left:1.25rem; margin-bottom:0;">
+                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Page Range syntax:</strong> Enter each <code>start-end</code> range on its own line (e.g., <code>1-5</code> on line 1, <code>6-10</code> on line 2). Comma-separated ranges on one line are not parsed; valid ranges are combined into a single output PDF.</li>
+                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Extract Pages vs. Interval / 1-Page modes:</strong> <em>Extract Pages</em> takes comma- or space-separated page numbers (e.g., <code>1, 3, 5</code>) into one PDF. <em>Interval Split</em> creates a separate PDF every <code>N</code> pages, and <em>1 Page per PDF</em> outputs one file per page (<code>page_1.pdf</code>, <code>page_2.pdf</code>, etc.).</li>
+                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">File &amp; page limits:</strong> Accepts <code>.pdf</code> files (<code>application/pdf</code>) up to <strong>50 MB</strong>. Out-of-range page numbers are ignored; if no valid pages remain, splitting returns an error.</li>
+                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Encrypted or unsupported PDFs:</strong> Password-protected files or PDFs using unsupported compression streams fail on upload because the FPDI parser cannot read their page tree.</li>
+                <li><strong style="color:#ffffff;">Forms, bookmarks &amp; signatures:</strong> Imported pages keep their layout and vector content, but interactive AcroForm fields, bookmarks, and digital signatures are not preserved as editable or signed elements. Need to combine files instead? Use <a href="{{ route('pdf.merge') }}" style="color:var(--neon-blue);">PDF Merge</a>.</li>
+            </ul>
+        </div>
 
-            <details style="border-bottom:1px solid rgba(255,255,255,0.08); padding:0.85rem 0;">
-                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">Can I split password-protected PDFs?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">PDF documents must be unlocked before splitting so that pages can be read and separated securely.</p>
-            </details>
+        <!-- CONTENT SECTION 3: FAQS -->
+        <div class="content-card">
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-question-circle" style="color:var(--neon-blue);" aria-hidden="true"></i> PDF Split Frequently Asked Questions
+            </h2>
 
-            <details style="padding:0.85rem 0;">
-                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">How does ZIP export work?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">Clicking "Download All as ZIP" packages all extracted PDF files into a single ZIP archive for fast 1-click downloading.</p>
+            @foreach($splitFaqs as $question => $answer)
+            <details style="{{ !$loop->last ? 'border-bottom:1px solid rgba(255,255,255,0.08); ' : '' }}padding:0.85rem 0;">
+                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">{{ $question }}</summary>
+                <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; margin-top:0.5rem; margin-bottom:0;">{{ $answer }}</p>
             </details>
+            @endforeach
         </div>
 
     </div>

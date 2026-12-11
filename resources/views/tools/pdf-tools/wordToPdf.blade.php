@@ -1,17 +1,26 @@
 @extends('layouts.app')
 
+@php
+    $wordToPdfFaqs = [
+        'Are DOC and DOCX files supported?' => 'Both .doc and .docx files up to 20 MB are accepted on upload. Modern XML-based .docx files are the most reliably parsed by the PHPWord reader; legacy binary .doc files with complex structures may fail to load.',
+        'Are custom fonts, tables, and images preserved?' => 'No. The converter extracts text paragraphs and section breaks from your document and renders them into a clean PDF using Helvetica 11pt with 15 mm margins. Embedded images, tables, custom fonts, and complex layouts are not preserved.',
+        'What is the maximum file size?' => 'You can upload one Word document up to 20 MB (20,480 KB) per conversion.',
+        'What happens to uploaded and converted files?' => 'Uploaded documents and converted PDFs are stored temporarily on the server during conversion. The generated PDF is deleted after download delivery.',
+    ];
+@endphp
+
 @section('title', 'Free Online Word to PDF Converter – Convert DOCX to PDF | CypherLab')
-@section('meta_description', 'Convert Microsoft Word (DOCX/DOC) documents to clean PDF files online with layout formatting preserved. 100% free tool by CypherLab.')
+@section('meta_description', 'Convert Word DOCX and DOC documents into clean text-based PDF files online up to 20 MB. Rename and download your PDF.')
 @section('canonical', route('word.to-pdf'))
 
 @push('schema')
-{!! \App\Services\SeoService::generateSoftwareSchema('Free Online Word to PDF Converter (PDF Werkstatt)', 'Convert Word DOCX/DOC documents into clean, professional PDF files instantly.', route('word.to-pdf')) !!}
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online Word to PDF Converter (PDF Werkstatt)', 'Convert Word DOCX and DOC documents into clean text-based PDF files.', route('word.to-pdf')) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'PDF Tools' => route('pdf.tools'),
     'Word to PDF' => route('word.to-pdf'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema(config('tools.word-to-pdf.faqs')) !!}
+{!! \App\Services\SeoService::generateFaqSchema($wordToPdfFaqs) !!}
 @endpush
 
 @section('content')
@@ -325,7 +334,7 @@
                 Free Online <span class="grad-text">Word to PDF Converter</span>
             </h1>
             <p class="word-hero-sub">
-                Convert DOC and DOCX files to high-precision PDF documents while keeping exact fonts, images, and layout formatting preserved.
+                Extract text and section breaks from DOC or DOCX files (up to 20 MB) into a clean, downloadable PDF document.
             </p>
         </div>
 
@@ -395,47 +404,59 @@
 
         </div>
 
-        <!-- CONTENT SECTION 1: HOW TO USE -->
+        <!-- CONTENT SECTION 1: HOW IT WORKS -->
         <div class="content-card">
-            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-map-signs" style="color:var(--neon-blue);"></i> How to Convert Word to PDF in 3 Steps
-            </h3>
-            <p style="color:var(--text-muted); font-size:0.9rem;">Follow these simple steps to transform your Word documents into professional PDFs:</p>
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-map-signs" style="color:var(--neon-blue);" aria-hidden="true"></i> How Word to PDF Conversion Works
+            </h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">
+                This tool reads text paragraphs and section breaks from a Word file on the server using PHPWord and writes a UTF-8 PDF with TCPDF (Helvetica 11pt, 15 mm margins). It is best suited for text-heavy drafts, notes, and plain documents rather than graphic-heavy layouts.
+            </p>
 
             <div class="step-grid">
                 <div class="step-box">
                     <div class="step-number">1</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Upload Word File</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Drag and drop your DOCX or DOC file into the conversion area or click to upload.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Upload Word File</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Drop a <code>.docx</code> or <code>.doc</code> file (up to <strong>20 MB</strong>) into the upload box or click to browse.</p>
                 </div>
                 <div class="step-box">
                     <div class="step-number">2</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Click Convert to PDF</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Our sub-second rendering engine converts document pages while retaining formatting.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Convert to PDF</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Click <strong>Convert to PDF Now</strong> to extract text and section breaks into a PDF and compare file sizes.</p>
                 </div>
                 <div class="step-box">
                     <div class="step-number">3</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Download Converted File</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Rename output if desired and download your PDF instantly to your desktop or device.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Rename &amp; Download</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Optionally edit the output filename and click <strong>Download Converted PDF</strong>.</p>
                 </div>
             </div>
         </div>
 
-        <!-- CONTENT SECTION 2: FAQS -->
+        <!-- CONTENT SECTION 2: FORMATS, LIMITATIONS & TROUBLESHOOTING -->
         <div class="content-card">
-            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-question-circle" style="color:var(--neon-blue);"></i> Word to PDF Conversion FAQs
-            </h3>
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.75rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-exclamation-circle" style="color:var(--accent-gold);" aria-hidden="true"></i> Supported Formats, Limitations &amp; Troubleshooting
+            </h2>
+            <ul style="color:var(--text-muted); font-size:0.88rem; line-height:1.7; padding-left:1.25rem; margin-bottom:0;">
+                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Formats &amp; size limit:</strong> Accepts single <code>.docx</code> or <code>.doc</code> files up to <strong>20 MB (20,480 KB)</strong>. Standard <code>.docx</code> files parse most reliably; older binary <code>.doc</code> files or password-protected documents may fail to load.</li>
+                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Formatting &amp; layout behavior:</strong> Paragraph text and section page breaks are preserved, but custom fonts, colors, tables, headers/footers, and embedded images are not rendered. Output pages use Helvetica 11pt, left-aligned, on standard PDF page margins.</li>
+                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Image-only or empty-text documents:</strong> If a document contains only embedded images, scanned pages, or unsupported elements with no readable text runs, the output PDF notes that no text content was found.</li>
+                <li><strong style="color:#ffffff;">File handling:</strong> Uploaded files are stored in temporary server storage for processing, and the generated PDF is deleted after download delivery. Need the reverse direction? Use <a href="{{ route('pdf.to-word') }}" style="color:var(--neon-blue);">PDF to Word</a>.</li>
+            </ul>
+        </div>
 
-            <details style="border-bottom:1px solid rgba(255,255,255,0.08); padding:0.85rem 0;">
-                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">Will tables and fonts look identical in the output PDF?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">Yes. CypherLab Word to PDF engine parses embedded vector tables, text alignment, and styles to produce matching PDFs.</p>
-            </details>
+        <!-- CONTENT SECTION 3: FAQS -->
+        <div class="content-card">
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-question-circle" style="color:var(--neon-blue);" aria-hidden="true"></i> Word to PDF Frequently Asked Questions
+            </h2>
 
-            <details style="padding:0.85rem 0;">
-                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">Is my Word document stored on cloud servers?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">No. Files are processed in temporary isolated environments and deleted automatically right after download.</p>
+            @foreach($wordToPdfFaqs as $question => $answer)
+            <details style="{{ !$loop->last ? 'border-bottom:1px solid rgba(255,255,255,0.08); ' : '' }}padding:0.85rem 0;">
+                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">{{ $question }}</summary>
+                <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; margin-top:0.5rem; margin-bottom:0;">{{ $answer }}</p>
             </details>
+            @endforeach
         </div>
 
     </div>

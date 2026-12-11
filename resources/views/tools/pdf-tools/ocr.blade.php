@@ -1,17 +1,26 @@
 @extends('layouts.app')
 
+@php
+    $ocrFaqs = [
+        'How accurate is the OCR extraction?' => 'For text-based PDFs, text is read directly from the embedded PDF text layer via a PHP PDF parser. For scanned PDFs and images (JPG, PNG, WebP), text is recognized using the OCR.space API, where accuracy depends on scan resolution, lighting, skew, and font clarity.',
+        'Does this tool create a searchable PDF or plain text?' => 'It outputs plain extracted text in the preview box, which you can copy to your clipboard or download as a .txt file. It does not generate a searchable PDF.',
+        'Which languages and file limits are supported?' => 'The language selector supports English, Hindi, Spanish, French, German, Arabic, Chinese (Simplified), Japanese, and Urdu. Accepted files are PDF, JPG, JPEG, PNG, and WebP up to 10 MB (10,240 KB).',
+        'Are uploaded files kept on the server?' => 'No. Temporary upload directories for each OCR session are deleted immediately after extraction completes or if an error occurs.',
+    ];
+@endphp
+
 @section('title', 'Free Online PDF OCR Reader – Extract Text from Scanned PDFs | CypherLab')
-@section('meta_description', 'Extract 95%+ accurate text from PDF documents and scanned images online. Multi-language support, page-by-page extraction, copy text & download TXT.')
+@section('meta_description', 'Extract text from PDF documents and scanned images (JPG, PNG, WebP) up to 10 MB. Copy extracted text or download as a .txt file.')
 @section('canonical', route('pdf.ocr'))
 
 @push('schema')
-{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF OCR Reader & Text Extractor (PDF Werkstatt)', 'Extract 95%+ accurate text from PDF documents and scanned images online.', route('pdf.ocr')) !!}
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF OCR Reader & Text Extractor (PDF Werkstatt)', 'Extract text from PDF documents and scanned images and export as plain text.', route('pdf.ocr')) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'PDF Tools' => route('pdf.tools'),
     'PDF OCR' => route('pdf.ocr'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-ocr.faqs')) !!}
+{!! \App\Services\SeoService::generateFaqSchema($ocrFaqs) !!}
 @endpush
 
 @section('content')
@@ -380,7 +389,7 @@
                 Free Online <span class="grad-text">PDF OCR Reader</span>
             </h1>
             <p class="ocr-hero-sub">
-                Extract 95%+ accurate searchable text from PDF documents and scanned images with zero software installation required.
+                Extract text from native PDFs or scanned images (JPG, PNG, WebP up to 10 MB) and export the result as plain text.
             </p>
         </div>
 
@@ -463,47 +472,59 @@
 
         </div>
 
-        <!-- CONTENT SECTION 1: HOW TO USE -->
+        <!-- CONTENT SECTION 1: HOW IT WORKS -->
         <div class="content-card">
-            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-map-signs" style="color:var(--neon-blue);"></i> How to Extract Text from PDFs & Images in 3 Steps
-            </h3>
-            <p style="color:var(--text-muted); font-size:0.9rem;">Follow these simple steps to perform high-precision OCR text extraction:</p>
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-map-signs" style="color:var(--neon-blue);" aria-hidden="true"></i> How PDF &amp; Image OCR Extraction Works
+            </h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">
+                For uploaded PDFs, the server first checks for an embedded text layer using a native PHP PDF parser. If no selectable text is found (such as a scanned PDF) or if you upload an image, the file is sent to the OCR.space API for character recognition and returned as plain text.
+            </p>
 
             <div class="step-grid">
                 <div class="step-box">
                     <div class="step-number">1</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Upload Document or Image</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Drag and drop your PDF file or scanned image (JPG, PNG, WebP) into the extraction stage.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Upload PDF or Image</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Drop a <code>.pdf</code>, <code>.jpg</code>, <code>.png</code>, or <code>.webp</code> file up to <strong>10 MB</strong> into the upload area.</p>
                 </div>
                 <div class="step-box">
                     <div class="step-number">2</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Select Language & Process</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Select document language and click "Extract Text Now" to parse characters with 95%+ accuracy.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Select Language &amp; Extract</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Choose the document language from the dropdown and click <strong>Extract Text Now</strong>.</p>
                 </div>
                 <div class="step-box">
                     <div class="step-number">3</div>
-                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Copy or Download TXT</h4>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Review extracted text, copy to clipboard with 1-click, or download formatted `.txt` files.</p>
+                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Copy or Download .TXT</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Review the extracted plain text, copy it to your clipboard, or download it as a <code>.txt</code> file.</p>
                 </div>
             </div>
         </div>
 
-        <!-- CONTENT SECTION 2: FAQS -->
+        <!-- CONTENT SECTION 2: LIMITATIONS & TROUBLESHOOTING -->
         <div class="content-card">
-            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-question-circle" style="color:var(--neon-blue);"></i> OCR Extraction FAQs
-            </h3>
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.75rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-exclamation-triangle" style="color:var(--accent-gold);" aria-hidden="true"></i> OCR Limitations &amp; Troubleshooting
+            </h2>
+            <ul style="color:var(--text-muted); font-size:0.88rem; line-height:1.7; padding-left:1.25rem; margin-bottom:0;">
+                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Native PDFs vs. scanned PDFs:</strong> Text-based PDFs extract cleanly without external OCR. Scanned PDFs or large images (&gt;900 KB) go through the OCR.space API; images over 900 KB are resized (max 1500 px) and re-encoded to JPEG before recognition, which can affect very small print.</li>
+                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Quality, skew &amp; handwriting:</strong> Optical character recognition works best on crisp, upright, high-contrast printed text. Skewed scans, shadows, low resolution, decorative fonts, and handwritten notes significantly reduce accuracy.</li>
+                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Plain text output only:</strong> This tool extracts raw text into a <code>.txt</code> file and does not embed an invisible text layer into a searchable PDF. If you need an editable Word document from a text-based PDF, use <a href="{{ route('pdf.to-word') }}" style="color:var(--neon-blue);">PDF to Word</a>.</li>
+                <li><strong style="color:#ffffff;">Temporary storage &amp; external API:</strong> Uploaded session folders are deleted after processing or error. Note that scanned documents and images requiring OCR fallback are transmitted to the third-party OCR.space API for recognition.</li>
+            </ul>
+        </div>
 
-            <details style="border-bottom:1px solid rgba(255,255,255,0.08); padding:0.85rem 0;">
-                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">How high is the OCR accuracy rate?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">Native PDF parsing achieves 98-100% precision. Scanned documents & images achieve 95%+ text accuracy depending on scan clarity.</p>
-            </details>
+        <!-- CONTENT SECTION 3: FAQS -->
+        <div class="content-card">
+            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-question-circle" style="color:var(--neon-blue);" aria-hidden="true"></i> OCR Extraction Frequently Asked Questions
+            </h2>
 
-            <details style="padding:0.85rem 0;">
-                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">Are non-English languages supported?</summary>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">Yes! We support English, Hindi, Spanish, French, German, Arabic, Japanese, Chinese, and Urdu.</p>
+            @foreach($ocrFaqs as $question => $answer)
+            <details style="{{ !$loop->last ? 'border-bottom:1px solid rgba(255,255,255,0.08); ' : '' }}padding:0.85rem 0;">
+                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">{{ $question }}</summary>
+                <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; margin-top:0.5rem; margin-bottom:0;">{{ $answer }}</p>
             </details>
+            @endforeach
         </div>
 
     </div>
