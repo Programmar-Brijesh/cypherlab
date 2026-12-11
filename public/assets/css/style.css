@@ -12,7 +12,7 @@
     --bg-elevated: #1a1f33;
     --text-primary: #ffffff;
     --text-secondary: #a0aec0;
-    --text-muted: #64748b;
+    --text-muted: #94a3b8;
     --neon-blue: #00d4ff;
     --neon-purple: #a855f7;
     --neon-cyan: #06f7e3;
@@ -37,6 +37,13 @@ body {
     font-family: "Inter", "SF Mono", "Fira Code", monospace;
     overflow-x: hidden;
     position: relative;
+}
+
+/* Reserve inline icon width before async Font Awesome stylesheet loads */
+.fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands {
+    display: inline-block;
+    min-width: 1em;
+    text-align: center;
 }
 
 /* ============================================

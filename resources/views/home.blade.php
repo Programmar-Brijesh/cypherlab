@@ -23,7 +23,7 @@
         --neon-cyan: #06f7e3;
         --text-primary: #f8fafc;
         --text-secondary: #94a3b8;
-        --text-muted: #64748b;
+        --text-muted: #94a3b8;
         --radius-lg: 16px;
         --radius-xl: 24px;
     }
@@ -183,6 +183,11 @@
         box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
     }
 
+    .tool-pill:focus-visible {
+        outline: 2px solid var(--neon-blue);
+        outline-offset: 2px;
+    }
+
     /* STATS BAR */
     .saas-stats-grid {
         display: grid;
@@ -232,6 +237,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
+        margin: 0;
     }
 
     .section-head-title i {
@@ -492,16 +498,16 @@
             </p>
 
             <div class="saas-search-wrapper">
-                <i class="fas fa-search"></i>
-                <input type="text" class="saas-search-input" id="toolSearchInput" placeholder="Search utilities (QR, image compression, JSON, PDF, Base64...)" onkeyup="filterSaaSTools()">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="text" class="saas-search-input" id="toolSearchInput" aria-label="Search developer utilities" placeholder="Search utilities (QR, image compression, JSON, PDF, Base64...)" onkeyup="filterSaaSTools()">
             </div>
 
-            <div class="filter-pills">
-                <span class="tool-pill active" onclick="filterCategory('all')">All Utilities</span>
-                <span class="tool-pill" onclick="filterCategory('developer')">Developer</span>
-                <span class="tool-pill" onclick="filterCategory('media')">Media & Image</span>
-                <span class="tool-pill" onclick="filterCategory('security')">Security</span>
-                <span class="tool-pill" onclick="filterCategory('pdf')">PDF Suite</span>
+            <div class="filter-pills" role="group" aria-label="Filter utilities by category">
+                <button type="button" class="tool-pill active" aria-pressed="true" onclick="filterCategory('all', this)">All Utilities</button>
+                <button type="button" class="tool-pill" aria-pressed="false" onclick="filterCategory('developer', this)">Developer</button>
+                <button type="button" class="tool-pill" aria-pressed="false" onclick="filterCategory('media', this)">Media &amp; Image</button>
+                <button type="button" class="tool-pill" aria-pressed="false" onclick="filterCategory('security', this)">Security</button>
+                <button type="button" class="tool-pill" aria-pressed="false" onclick="filterCategory('pdf', this)">PDF Suite</button>
             </div>
         </div>
     </section>
@@ -528,9 +534,9 @@
 
     <!-- FEATURED TRENDING TOOLS -->
     <div class="section-head-wrap">
-        <div class="section-head-title">
-            <i class="fas fa-fire text-cyan"></i> Trending Utilities
-        </div>
+        <h2 class="section-head-title">
+            <i class="fas fa-fire text-cyan" aria-hidden="true"></i> Trending Utilities
+        </h2>
     </div>
 
     <div class="featured-tools-grid">
@@ -573,9 +579,9 @@
 
     <!-- ALL UTILITIES CATALOG -->
     <div class="section-head-wrap">
-        <div class="section-head-title">
-            <i class="fas fa-th-large text-cyan"></i> Complete Utility Suite
-        </div>
+        <h2 class="section-head-title">
+            <i class="fas fa-th-large text-cyan" aria-hidden="true"></i> Complete Utility Suite
+        </h2>
     </div>
 
     <div class="tools-catalog-grid" id="toolsCatalogGrid">
@@ -654,9 +660,9 @@
 
     <!-- WHY CYPHERLABS FEATURES -->
     <div class="section-head-wrap">
-        <div class="section-head-title">
-            <i class="fas fa-shield-virus text-cyan"></i> Engineered for Privacy & Speed
-        </div>
+        <h2 class="section-head-title">
+            <i class="fas fa-shield-virus text-cyan" aria-hidden="true"></i> Engineered for Privacy &amp; Speed
+        </h2>
     </div>
 
     <div class="features-grid">
@@ -702,11 +708,17 @@ function filterSaaSTools() {
     });
 }
 
-function filterCategory(cat) {
+function filterCategory(cat, btn) {
     const pills = document.querySelectorAll('.tool-pill');
-    pills.forEach(p => p.classList.remove('active'));
-    
-    event.currentTarget.classList.add('active');
+    pills.forEach(p => {
+        p.classList.remove('active');
+        p.setAttribute('aria-pressed', 'false');
+    });
+
+    if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+    }
 
     const cards = document.querySelectorAll('.saas-tool-card, .featured-tool-card');
     cards.forEach(card => {

@@ -20,8 +20,10 @@
     
     <x-seo />
 
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
 
     @stack('schema')
@@ -36,7 +38,7 @@
 
 @include('components.footer')
 
-<script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}" defer></script>
 
 @yield('scripts')
 
