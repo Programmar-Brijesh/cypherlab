@@ -1,12 +1,3 @@
-# CypherLab robots.txt
-# Search vs. AI Training Policy:
-# - Public tools, blog guides, PDF utilities, and /llms.txt are open to search
-#   crawlers (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
-#   Claude-User, PerplexityBot, Perplexity-User) under User-agent: *.
-# - AI model training crawlers (e.g., GPTBot, ClaudeBot, Google-Extended) are
-#   governed separately via Cloudflare-managed robots.txt/edge controls and are
-#   not blindly unblocked here.
-
 User-agent: *
 Disallow: /admin/
 Disallow: /dashboard

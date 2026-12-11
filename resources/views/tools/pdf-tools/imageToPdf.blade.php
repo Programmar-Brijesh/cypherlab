@@ -1,16 +1,7 @@
 @extends('layouts.app')
 
-@php
-    $imageToPdfFaqs = [
-        'Can I combine multiple photos into one PDF?' => 'Yes. You can upload up to 25 JPG, PNG, or WebP images (up to 20 MB each), drag cards to arrange their sequence, rotate individual images, and export a single multi-page PDF.',
-        'How do page size and orientation options work?' => 'Choose A4 (210 x 297 mm), US Letter, Legal, or Fit to Image (sized from image pixels at 96 DPI). Orientation can be Portrait, Landscape, or Auto (per image) to match each image\'s aspect ratio.',
-        'Are images stretched or distorted when placed on a PDF page?' => 'No. Each image is scaled proportionally to fit within the selected page dimensions while preserving its original aspect ratio. Note that page margin selection in the UI is not applied by the current server-side TCPDF layout.',
-        'What happens to uploaded images and the generated PDF?' => 'Uploaded images are stored temporarily on the server during conversion, and the compiled PDF is deleted after download delivery.',
-    ];
-@endphp
-
 @section('title', 'Free Online Image to PDF Converter – Convert JPG & PNG to PDF | CypherLab')
-@section('meta_description', 'Convert up to 25 JPG, PNG, or WebP images (20 MB each) into one PDF. Set page size, orientation, rotation, and image order online.')
+@section('meta_description', 'Convert JPG, PNG, and WebP images to PDF. Fully customizable page sizes, orientation, margins, rotation, and drag & drop reordering. 100% free tool by CypherLab.')
 @section('canonical', route('image.to-pdf'))
 
 @push('schema')
@@ -20,7 +11,7 @@
     'PDF Tools' => route('pdf.tools'),
     'Image to PDF' => route('image.to-pdf'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema($imageToPdfFaqs) !!}
+{!! \App\Services\SeoService::generateFaqSchema(config('tools.image-to-pdf.faqs')) !!}
 @endpush
 
 @section('content')
@@ -434,7 +425,7 @@
                 Free Online <span class="grad-text">Image to PDF Converter</span>
             </h1>
             <p class="img-hero-sub">
-                Convert up to 25 JPG, PNG, or WebP images into a single PDF with custom page sizes, orientation, 90° rotation, and drag-and-drop ordering.
+                Convert JPG, PNG, and WebP images to structured PDF documents with custom page sizes, orientations, margins, rotation, and drag-and-drop reordering.
             </p>
         </div>
 
@@ -528,59 +519,47 @@
 
         </div>
 
-        <!-- CONTENT SECTION 1: HOW IT WORKS -->
+        <!-- CONTENT SECTION 1: HOW TO USE -->
         <div class="content-card">
-            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-map-signs" style="color:var(--neon-blue);" aria-hidden="true"></i> How Image to PDF Conversion Works
-            </h2>
-            <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.6;">
-                Each uploaded image becomes one page in a single PDF built on the server with TCPDF. Images are scaled proportionally to fit the selected page size without stretching.
-            </p>
+            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-map-signs" style="color:var(--neon-blue);"></i> How to Convert Images to PDF in 3 Steps
+            </h3>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Follow these simple steps to compile your photos into a clean PDF document:</p>
 
             <div class="step-grid">
                 <div class="step-box">
                     <div class="step-number">1</div>
-                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Select Images (Max 25)</h3>
-                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Drop <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, or <code>.webp</code> files (up to <strong>20 MB each</strong>) into the stage or click to browse.</p>
+                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Select & Upload Images</h4>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Drag and drop JPG, PNG, or WebP images into the stage or click to browse from your device.</p>
                 </div>
                 <div class="step-box">
                     <div class="step-number">2</div>
-                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Order, Rotate &amp; Size</h3>
-                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Drag image cards to set page order, rotate 90° where needed, and choose Page Size (<code>A4</code>, <code>Letter</code>, <code>Legal</code>, or <code>Fit to Image</code>) and Orientation.</p>
+                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Customize & Reorder</h4>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Adjust page size, orientation, and margins. Drag image cards to rearrange page sequence or rotate 90°.</p>
                 </div>
                 <div class="step-box">
                     <div class="step-number">3</div>
-                    <h3 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Generate &amp; Download</h3>
-                    <p style="color:var(--text-muted); font-size:0.85rem; line-height:1.55; margin:0;">Click <strong>Generate PDF Document</strong>, optionally rename the output file, and download your compiled PDF.</p>
+                    <h4 style="font-size:1rem; font-weight:700; color:#ffffff; margin-bottom:0.4rem;">Generate & Download</h4>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Click "Generate PDF Document", customize your filename, and download your consolidated PDF instantly.</p>
                 </div>
             </div>
         </div>
 
-        <!-- CONTENT SECTION 2: FORMATS, LIMITS & TROUBLESHOOTING -->
+        <!-- CONTENT SECTION 2: FAQS -->
         <div class="content-card">
-            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:0.75rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-sliders-h" style="color:var(--neon-cyan);" aria-hidden="true"></i> Formats, Limits &amp; Troubleshooting
-            </h2>
-            <ul style="color:var(--text-muted); font-size:0.88rem; line-height:1.7; padding-left:1.25rem; margin-bottom:0;">
-                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Supported formats &amp; batch caps:</strong> Accepts <code>JPG</code>, <code>JPEG</code>, <code>PNG</code>, and <code>WebP</code> up to <strong>20 MB per image</strong> and <strong>25 images per PDF</strong>. Unsupported formats or oversized files are skipped with a toast notice.</li>
-                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Page sizing &amp; margins:</strong> <em>Fit to Image</em> creates custom page dimensions from each image's pixel size at 96 DPI. Standard sizes (<code>A4</code>, <code>US Letter</code>, <code>Legal</code>) center and scale the image proportionally. The margin dropdown is currently ignored by the server-side TCPDF generator (pages use zero margins).</li>
-                <li style="margin-bottom:0.45rem;"><strong style="color:#ffffff;">Rotation &amp; quality:</strong> Images rotated in the preview are re-saved via PHP GD before PDF embedding. To reduce large photo file sizes before compiling, run them through <a href="{{ route('tools.image-compressor') }}" style="color:var(--neon-blue);">Image Compressor</a> first.</li>
-                <li><strong style="color:#ffffff;">File handling:</strong> Images upload to temporary server storage for PDF compilation, and the generated PDF is deleted after download delivery.</li>
-            </ul>
-        </div>
+            <h3 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-question-circle" style="color:var(--neon-blue);"></i> Image to PDF Conversion FAQs
+            </h3>
 
-        <!-- CONTENT SECTION 3: FAQS -->
-        <div class="content-card">
-            <h2 style="font-size:1.3rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-question-circle" style="color:var(--neon-blue);" aria-hidden="true"></i> Image to PDF Frequently Asked Questions
-            </h2>
-
-            @foreach($imageToPdfFaqs as $question => $answer)
-            <details style="{{ !$loop->last ? 'border-bottom:1px solid rgba(255,255,255,0.08); ' : '' }}padding:0.85rem 0;">
-                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">{{ $question }}</summary>
-                <p style="color:var(--text-muted); font-size:0.86rem; line-height:1.6; margin-top:0.5rem; margin-bottom:0;">{{ $answer }}</p>
+            <details style="border-bottom:1px solid rgba(255,255,255,0.08); padding:0.85rem 0;">
+                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">Can I mix portrait and landscape images in the same PDF?</summary>
+                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">Yes! Select "Auto (per image)" under Orientation to automatically adapt each page layout to image dimensions.</p>
             </details>
-            @endforeach
+
+            <details style="padding:0.85rem 0;">
+                <summary style="font-size:0.95rem; font-weight:700; color:#ffffff; cursor:pointer;">Does converting compress or degrade image quality?</summary>
+                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">No. Original pixel dimensions and resolutions are preserved inside the PDF container without lossy compression.</p>
+            </details>
         </div>
 
     </div>

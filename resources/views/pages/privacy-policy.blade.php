@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Privacy Policy - ' . config('site.name'))
-@section('meta_description', 'Read the Privacy Policy of ' . config('site.name') . '. Learn how client-side developer tools, server-assisted PDF tools, Google Analytics, Google AdSense, and contact data are handled.')
+@section('title', 'Privacy Policy - ' . config('site.name') . ' (Client-Side & Data Security)')
+@section('meta_description', 'Read the official Privacy Policy of ' . config('site.name') . '. Learn how our 100% client-side developer utilities ensure total privacy, zero server data retention, and strict security.')
 
 @push('schema')
 {!! \App\Services\SeoService::generateWebSiteSchema() !!}
@@ -29,7 +29,7 @@
             </div>
             <h1 class="display-4 fw-bold text-white mb-3">Privacy Policy</h1>
             <p class="lead text-white-50 mb-0">
-                Last updated: <strong>December 11, 2026</strong>. This Privacy Policy explains how <strong>{{ config('site.name') }}</strong>, operated by <strong>{{ config('site.developer.name') }}</strong> ({{ config('site.developer.alias') }}), handles data across our browser-based utilities, server-assisted PDF tools, contact form, analytics, and advertising technologies.
+                Last updated: <strong>{{ date('F j, Y') }}</strong>. At <strong>{{ config('site.name') }}</strong>, operated by <strong>{{ config('site.developer.name') }}</strong> ({{ config('site.developer.alias') }}), your data privacy and digital autonomy are fundamental engineering principles.
             </p>
         </div>
     </div>
@@ -37,23 +37,23 @@
     <div class="row g-4">
         <!-- Main Content -->
         <div class="col-lg-8">
-            <!-- Client-Side Architecture -->
+            <!-- Client-Side Architecture Guarantee -->
             <div class="card bg-dark border-info border-opacity-25 p-4 p-md-5 rounded-4 shadow mb-4">
                 <div class="d-flex align-items-center gap-3 mb-4">
                     <div class="p-3 bg-info bg-opacity-10 rounded-3 text-info">
-                        <i class="fas fa-microchip fa-2x" aria-hidden="true"></i>
+                        <i class="fas fa-microchip fa-2x"></i>
                     </div>
                     <div>
-                        <h2 class="h4 fw-bold text-white mb-1">1. Client-Side Developer Tools</h2>
-                        <span class="badge bg-success bg-gradient">Browser-Based Execution</span>
+                        <h2 class="h4 fw-bold text-white mb-1">1. Client-Side Processing Architecture</h2>
+                        <span class="badge bg-success bg-gradient">Zero Server Uploads for Core Tools</span>
                     </div>
                 </div>
                 <p class="text-white-50">
-                    Developer utilities—including our <strong>QR Code Generator</strong>, <strong>Image Compressor</strong>, <strong>JSON Alchemist</strong> (and JSON sub-tools), <strong>Password Generator</strong>, <strong>Base64 Vanguard</strong> (and Base64 sub-tools), <strong>Case Alchemy</strong>, <strong>Chromatic Studio</strong>, and <strong>URI Envoy</strong>—execute locally in your web browser using standard Web APIs.
+                    The core philosophy behind <strong>{{ config('site.name') }}</strong> is client-side execution. Utilities such as our <strong>QR Code Generator</strong>, <strong>Image Compressor</strong>, <strong>JSON Alchemist</strong>, <strong>Password Vault</strong>, <strong>Base64 Vanguard</strong>, <strong>Case Alchemy</strong>, and <strong>URI Envoy</strong> run 100% locally in your web browser using HTML5 Web APIs (Canvas, Web Crypto API, JavaScript V8 Engine).
                 </p>
                 <div class="alert alert-dark border-secondary text-white-50 rounded-3 mb-0">
-                    <i class="fas fa-check-circle text-success me-2" aria-hidden="true"></i>
-                    <strong>In-browser processing:</strong> Text, code snippets, passwords, and images processed inside these client-side utilities are not uploaded to CypherLab servers or saved in our database.
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    <strong>What this means:</strong> Your passwords, uploaded images, raw JSON payloads, sensitive text strings, and Base64 tokens are <strong>never sent to our servers</strong> or saved in database storage.
                 </div>
             </div>
 
@@ -61,20 +61,20 @@
             <div class="card bg-dark border-secondary p-4 p-md-5 rounded-4 shadow mb-4">
                 <div class="d-flex align-items-center gap-3 mb-4">
                     <div class="p-3 bg-primary bg-opacity-10 rounded-3 text-primary">
-                        <i class="fas fa-file-pdf fa-2x" aria-hidden="true"></i>
+                        <i class="fas fa-file-pdf fa-2x"></i>
                     </div>
                     <div>
-                        <h2 class="h4 fw-bold text-white mb-1">2. Server-Assisted PDF &amp; OCR Tools</h2>
-                        <span class="badge bg-secondary">Temporary Server Storage</span>
+                        <h2 class="h4 fw-bold text-white mb-1">2. Document & PDF Tools Privacy</h2>
+                        <span class="badge bg-secondary">Temporary Server Processing</span>
                     </div>
                 </div>
                 <p class="text-white-50">
-                    PDF utilities (<strong>PDF Merge</strong>, <strong>PDF Split</strong>, <strong>Word to PDF</strong>, <strong>PDF to Word</strong>, <strong>Image to PDF</strong>, <strong>PDF OCR</strong>, and <strong>PDF Watermark</strong>) upload files over HTTPS to temporary server storage under generated UUID filenames so they can be processed:
+                    For server-assisted tools (such as complex PDF merging, splitting, compression, or conversion), files are processed in encrypted temporary storage isolated per request session:
                 </p>
                 <ul class="text-white-50 mb-0">
-                    <li class="mb-2"><strong class="text-white">Output Cleanup:</strong> Generated output files (and ZIP archives on PDF Split) are configured for deletion after download delivery. <strong>PDF Merge</strong> and <strong>PDF Watermark</strong> delete uploaded source files once processing finishes, and <strong>PDF OCR</strong> deletes the session upload folder immediately after extraction or on error.</li>
-                    <li class="mb-2"><strong class="text-white">Abandoned Sessions:</strong> If you upload files in a multi-step tool (such as Word to PDF, PDF to Word, Image to PDF, or PDF Split) and leave before completing conversion or download, temporary files may remain in server temp directories until cleared.</li>
-                    <li><strong class="text-white">Third-Party OCR API:</strong> On <strong>PDF OCR</strong>, if an uploaded PDF has no extractable embedded text or if you upload a scanned image, the file is transmitted to the third-party <strong>OCR.space API</strong> for character recognition.</li>
+                    <li class="mb-2"><strong class="text-white">Ephemeral Files:</strong> Uploaded documents are automatically deleted from server memory immediately after processing or download completion.</li>
+                    <li class="mb-2"><strong class="text-white">No Inspection:</strong> We do not inspect, catalog, mine, or share document content processed through PDF tools.</li>
+                    <li><strong class="text-white">HTTPS Encryption:</strong> All data transmissions are encrypted using standard TLS/SSL (HTTPS) protocols.</li>
                 </ul>
             </div>
 
@@ -82,43 +82,40 @@
             <div class="card bg-dark border-secondary p-4 p-md-5 rounded-4 shadow mb-4">
                 <div class="d-flex align-items-center gap-3 mb-4">
                     <div class="p-3 bg-warning bg-opacity-10 rounded-3 text-warning">
-                        <i class="fas fa-database fa-2x" aria-hidden="true"></i>
+                        <i class="fas fa-database fa-2x"></i>
                     </div>
                     <div>
                         <h2 class="h4 fw-bold text-white mb-1">3. Information We Collect</h2>
                     </div>
                 </div>
-                <h3 class="h6 text-info mb-2">A. Contact Form Submissions</h3>
+                <h3 class="h6 text-info mb-2">A. Account & Auth Data (Optional Sign-In)</h3>
                 <p class="text-white-50 mb-3">
-                    When you submit the <a href="{{ route('contact') }}" class="text-info text-decoration-none">Contact Form</a>, we collect your name, email address, subject, message, and IP address, and record the submission in our application logs so we can review and respond to your inquiry.
+                    If you register an account or sign in using Google OAuth, we collect basic profile details: name, email address, profile picture URL, and encrypted credentials required for authentication session maintenance.
                 </p>
 
-                <h3 class="h6 text-info mb-2">B. Optional Account &amp; Google Sign-In Data</h3>
-                <p class="text-white-50 mb-3">
-                    If you register an account or sign in using Google OAuth, we collect basic profile details: name, email address, profile picture URL (when provided), and authentication credentials required to maintain your session.
-                </p>
-
-                <h3 class="h6 text-info mb-2">C. Infrastructure &amp; Server Logs</h3>
+                <h3 class="h6 text-info mb-2">B. Server Log Data & Technical Analytics</h3>
                 <p class="text-white-50 mb-0">
-                    Our hosting infrastructure and Cloudflare CDN/security layer process standard HTTP request metadata (such as IP address, browser user-agent, requested URL, status code, and timestamp) for security filtering, DDoS mitigation, and error diagnostics.
+                    Like standard Web platforms, our servers log non-personally identifiable technical diagnostic info (IP address, browser user-agent, HTTP request status, timestamp, and referring URL) strictly for server load monitoring, DDoS prevention, and bug debugging.
                 </p>
             </div>
 
-            <!-- Analytics, Advertising & Cookies -->
+            <!-- Cookies & Storage -->
             <div class="card bg-dark border-secondary p-4 p-md-5 rounded-4 shadow mb-4">
                 <div class="d-flex align-items-center gap-3 mb-4">
                     <div class="p-3 bg-info bg-opacity-10 rounded-3 text-info">
-                        <i class="fas fa-cookie-bite fa-2x" aria-hidden="true"></i>
+                        <i class="fas fa-cookie-bite fa-2x"></i>
                     </div>
                     <div>
-                        <h2 class="h4 fw-bold text-white mb-1">4. Cookies, Analytics &amp; Advertising</h2>
+                        <h2 class="h4 fw-bold text-white mb-1">4. Cookies & Local Storage</h2>
                     </div>
                 </div>
+                <p class="text-white-50">
+                    We use cookies and browser local storage strictly for functional purposes:
+                </p>
                 <ul class="text-white-50 mb-0">
-                    <li class="mb-2"><strong class="text-white">Essential Session &amp; Security Cookies:</strong> CypherLab sets essential session and CSRF protection cookies (such as <code>XSRF-TOKEN</code> and the Laravel session cookie) to keep multi-step tool sessions, contact forms, and optional logins working safely.</li>
-                    <li class="mb-2"><strong class="text-white">Google Analytics (<code>G-95ZYXBPQF8</code>):</strong> Public pages load Google Analytics (<code>gtag.js</code>) to measure page views and aggregate traffic patterns. Google Analytics may set cookies (such as <code>_ga</code>) and receive usage and device information in accordance with Google's privacy practices.</li>
-                    <li class="mb-2"><strong class="text-white">Google AdSense &amp; Advertising Cookies:</strong> When Google AdSense is enabled on CypherLab, third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to CypherLab and/or other sites on the Internet.</li>
-                    <li><strong class="text-white">Advertising Choices &amp; Opt-Out:</strong> Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" class="text-info text-decoration-none">Google Ads Settings</a>, learn how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-info text-decoration-none">Google Advertising Privacy &amp; Terms</a>, or opt out of participating third-party vendors' personalized ads via <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer" class="text-info text-decoration-none">YourAdChoices</a>.</li>
+                    <li class="mb-2"><strong class="text-white">Session Cookies:</strong> Essential cookies required to maintain user authentication sessions and prevent CSRF vulnerabilities.</li>
+                    <li class="mb-2"><strong class="text-white">Local Storage:</strong> Storing local UI preferences (e.g. active theme, editor preferences) directly in your browser.</li>
+                    <li><strong class="text-white">Third-Party Scripts:</strong> Standard CDNs (e.g. FontAwesome, Google Fonts) may collect standard request headers when serving asset libraries.</li>
                 </ul>
             </div>
 

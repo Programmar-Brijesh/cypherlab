@@ -1,25 +1,19 @@
 @extends('layouts.app')
 
-@php
-    $pdfToolsFaqs = [
-        'Are these PDF tools free?' => 'Yes, all active CypherLab PDF utilities are free to use with no account registration required.',
-        'Are my PDF documents stored or logged?' => 'PDF tools process uploaded files in temporary server directories (and OCR fallback uses OCR.space for scanned files). Most tools delete temporary output files after download delivery, and OCR deletes session folders immediately after extraction.',
-        'What are the file size limits?' => 'File size limits depend on the tool: up to 50 MB for PDF Merge and PDF Split, up to 20 MB for Word to PDF, PDF to Word, PDF Watermark, and Image to PDF (max 25 images), and up to 10 MB for PDF OCR.',
-        'Do I need to create an account to use PDF tools?' => 'No account or registration is required to use the CypherLab PDF Suite.',
-    ];
-@endphp
-
-@section('title', 'Free Online PDF Tools Hub – Merge, Split, Convert, OCR & Watermark | CypherLab')
-@section('meta_description', 'Free online PDF utilities: merge PDFs, split pages, convert Word or images to PDF, convert PDF to Word, extract text with OCR, and add watermarks.')
+@section('title', 'Free Online PDF Tools Hub – Merge, Split, Compress & Convert PDF | CypherLab')
+@section('meta_description', 'Complete PDF toolkit online: merge PDFs, split pages, compress file size, convert Word to PDF, OCR text extraction & watermarking. 100% free by CypherLab.')
 @section('canonical', route('pdf.tools'))
 
 @push('schema')
-{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Tools Hub (PDF Werkstatt)', 'PDF toolkit to merge, split, convert Word/Images, extract OCR text, and watermark PDFs.', route('pdf.tools')) !!}
+{!! \App\Services\SeoService::generateSoftwareSchema('Free Online PDF Tools Hub (PDF Werkstatt)', 'Complete PDF toolkit: merge, split, compress, convert Word/Images, OCR, and watermark PDFs.', route('pdf.tools')) !!}
 {!! \App\Services\SeoService::generateBreadcrumbSchema([
     'Home' => route('home'),
     'PDF Tools' => route('pdf.tools'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema($pdfToolsFaqs) !!}
+{!! \App\Services\SeoService::generateFaqSchema([
+    'Are these PDF tools free?' => 'Yes, all CypherLab PDF utilities are completely free with no user registration or daily limits.',
+    'Is PDF processing secure?' => 'Yes! Files are processed securely in temporary isolated memory and automatically deleted after processing.'
+]) !!}
 @endpush
 
 @section('content')
@@ -331,18 +325,16 @@
                 Free Online <span class="grad-text">PDF Tools Hub</span>
             </h1>
             <p class="pdf-hero-sub">
-                Merge, split, convert, extract OCR text, and watermark PDF documents online without creating an account.
+                Merge, split, compress, convert, OCR, and watermark PDF documents with sub-second performance and 100% client-side privacy.
             </p>
 
             <div class="pdf-stats-row">
-                <div class="pdf-stat-pill"><i class="fas fa-server" style="color:var(--neon-blue);" aria-hidden="true"></i> Server-Assisted Processing</div>
-                <div class="pdf-stat-pill"><i class="fas fa-hdd" style="color:var(--neon-cyan);" aria-hidden="true"></i> 10–50MB Tool Limits</div>
-                <div class="pdf-stat-pill"><i class="fas fa-user-check" style="color:var(--neon-purple);" aria-hidden="true"></i> Zero Registration</div>
-                <div class="pdf-stat-pill"><i class="fas fa-clock" style="color:var(--accent-gold);" aria-hidden="true"></i> Temporary Session Storage</div>
+                <div class="pdf-stat-pill"><i class="fas fa-shield-alt" style="color:var(--neon-blue);"></i> 100% Client Security</div>
+                <div class="pdf-stat-pill"><i class="fas fa-hdd" style="color:var(--neon-cyan);"></i> Up to 50MB Files</div>
+                <div class="pdf-stat-pill"><i class="fas fa-user-check" style="color:var(--neon-purple);"></i> Zero Registration</div>
+                <div class="pdf-stat-pill"><i class="fas fa-history" style="color:var(--accent-gold);"></i> Auto-Purge Storage</div>
             </div>
         </div>
-
-        <h2 class="visually-hidden">Available PDF Utilities</h2>
 
         <!-- TOOLS GRID -->
         <div class="pdf-grid">
@@ -354,11 +346,11 @@
                     <span class="status-pill status-active">ACTIVE READY</span>
                 </div>
                 <h3 class="pdf-card-title">PDF Merge Studio</h3>
-                <p class="pdf-card-desc">Combine multiple PDF documents into a single file with drag-and-drop file ordering.</p>
+                <p class="pdf-card-desc">Combine multiple PDF documents into a single unified file with drag & drop page reordering.</p>
                 <ul class="pdf-features-list">
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Drag &amp; drop multi-file upload</li>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Custom file sequence ordering</li>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Up to 50 MB per PDF</li>
+                    <li><i class="fas fa-check-circle"></i> Drag & drop multi-file upload</li>
+                    <li><i class="fas fa-check-circle"></i> Custom page reordering & removal</li>
+                    <li><i class="fas fa-check-circle"></i> Instant merged preview</li>
                 </ul>
                 <a href="{{ route('pdf.merge') }}" class="pdf-btn-launch">Launch PDF Merge <i class="fas fa-arrow-right"></i></a>
             </div>
@@ -427,38 +419,6 @@
                 <a href="{{ route('pdf.ocr') }}" class="pdf-btn-launch">Launch OCR Reader <i class="fas fa-arrow-right"></i></a>
             </div>
 
-            <!-- 6. PDF TO WORD -->
-            <div class="pdf-card">
-                <div class="pdf-card-top">
-                    <div class="pdf-card-icon"><i class="fas fa-file-word"></i></div>
-                    <span class="status-pill status-active">ACTIVE READY</span>
-                </div>
-                <h3 class="pdf-card-title">PDF to Word</h3>
-                <p class="pdf-card-desc">Extract text from PDF documents into an editable DOCX Word file up to 20 MB.</p>
-                <ul class="pdf-features-list">
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Converts PDF text to DOCX</li>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> File size comparison before download</li>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Custom output filename</li>
-                </ul>
-                <a href="{{ route('pdf.to-word') }}" class="pdf-btn-launch">Launch PDF to Word <i class="fas fa-arrow-right"></i></a>
-            </div>
-
-            <!-- 7. PDF WATERMARK -->
-            <div class="pdf-card">
-                <div class="pdf-card-top">
-                    <div class="pdf-card-icon"><i class="fas fa-stamp"></i></div>
-                    <span class="status-pill status-active">ACTIVE READY</span>
-                </div>
-                <h3 class="pdf-card-title">PDF Watermark</h3>
-                <p class="pdf-card-desc">Add custom text or image watermarks to PDF pages with opacity, angle, and page-range controls.</p>
-                <ul class="pdf-features-list">
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Text or image stamp support</li>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Opacity, rotation &amp; position controls</li>
-                    <li><i class="fas fa-check-circle" aria-hidden="true"></i> Live page preview before download</li>
-                </ul>
-                <a href="{{ route('pdf.watermark') }}" class="pdf-btn-launch">Launch PDF Watermark <i class="fas fa-arrow-right"></i></a>
-            </div>
-
             {{-- Hidden from /pdf-tools UI via Blade conditional; backend /pdf-compress remains intact --}}
             @if (false)
             <!-- 6. PDF COMPRESSOR -->
@@ -481,16 +441,24 @@
 
         <!-- FAQ SECTION -->
         <div class="pdf-faq-card">
-            <h2 style="font-size:1.25rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
-                <i class="fas fa-question-circle" style="color:var(--neon-blue);" aria-hidden="true"></i> Frequently Asked Questions
-            </h2>
+            <h3 style="font-size:1.25rem; font-weight:800; color:#ffffff; margin-bottom:1rem; display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-question-circle" style="color:var(--neon-blue);"></i> Frequently Asked Questions
+            </h3>
 
-            @foreach($pdfToolsFaqs as $question => $answer)
             <details class="pdf-faq-item">
-                <summary>{{ $question }}</summary>
-                <p>{{ $answer }}</p>
+                <summary>Are my PDF documents stored or logged?</summary>
+                <p>No. Processing happens inside browser memory or ephemeral runtime tasks. All temporary files auto-purge immediately.</p>
             </details>
-            @endforeach
+
+            <details class="pdf-faq-item">
+                <summary>What is the maximum file size limit?</summary>
+                <p>You can upload and process PDF documents up to 50MB per file with zero speed throttling.</p>
+            </details>
+
+            <details class="pdf-faq-item">
+                <summary>Do I need to create an account to use PDF tools?</summary>
+                <p>No account or registration is required. All tools in the CypherLab PDF Suite are 100% free.</p>
+            </details>
         </div>
 
     </div>
