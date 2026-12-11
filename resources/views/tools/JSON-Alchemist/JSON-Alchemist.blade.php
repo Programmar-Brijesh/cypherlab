@@ -11,10 +11,6 @@
     'Tools' => route('home'),
     'JSON Formatter' => route('tools.json-alchemist'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema([
-    'How do I validate JSON for syntax errors?' => 'Paste your raw JSON string into JSON Alchemist. The tool automatically parses the input and highlights syntax errors with line-by-line line numbers.',
-    'Is my sensitive API data private?' => 'Yes! JSON Alchemist processes all input 100% client-side in Javascript without sending payloads to external servers.'
-]) !!}
 @endpush
 
 @section('content')

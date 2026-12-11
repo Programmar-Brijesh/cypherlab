@@ -11,7 +11,6 @@
     'PDF Tools' => route('pdf.tools'),
     'PDF Watermark' => route('pdf.watermark'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-watermark.faqs')) !!}
 @endpush
 
 @section('content')

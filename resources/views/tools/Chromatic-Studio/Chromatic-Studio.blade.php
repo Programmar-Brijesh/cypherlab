@@ -11,10 +11,6 @@
     'Tools' => route('home'),
     'Chromatic Studio' => route('tools.chromatic-studio'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema([
-    'Can I export Tailwind CSS tokens?' => 'Yes! Chromatic Studio generates ready-to-copy Tailwind color configuration blocks.',
-    'Is it free to use?' => 'Yes, 100% free with unlimited export options.'
-]) !!}
 @endpush
 
 @section('content')

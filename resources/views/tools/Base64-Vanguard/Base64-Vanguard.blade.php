@@ -11,10 +11,6 @@
     'Tools' => route('home'),
     'Base64 Vanguard' => route('tools.base64-vanguard'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema([
-    'Does this tool support special characters and emojis?' => 'Yes, full UTF-8 Unicode and emoji encoding/decoding is supported.',
-    'Is my input sent to a server?' => 'No, Base64 conversion executes locally in your web browser.'
-]) !!}
 @endpush
 
 @section('content')

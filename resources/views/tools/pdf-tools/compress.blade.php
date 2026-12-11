@@ -11,7 +11,6 @@
     'PDF Tools' => route('pdf.tools'),
     'PDF Compressor' => route('pdf.compress'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-compress.faqs')) !!}
 @endpush
 
 @section('content')

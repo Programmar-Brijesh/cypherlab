@@ -11,10 +11,6 @@
     'Tools' => route('home'),
     'Password Generator' => route('tools.password-generator'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema([
-    'Are these passwords truly random?' => 'Yes! The generator relies on window.crypto.getRandomValues(), providing cryptographically secure random numbers rather than predictable Math.random().',
-    'Are generated passwords stored in a database?' => 'No! Password generation occurs entirely in your local browser runtime. Zero data is transmitted or stored.'
-]) !!}
 @endpush
 
 @section('content')

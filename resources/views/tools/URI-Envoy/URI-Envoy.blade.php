@@ -11,10 +11,6 @@
     'Tools' => route('home'),
     'URI Envoy' => route('tools.uri-envoy'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema([
-    'What does URL encoding do?' => 'URL encoding converts characters into format that can be safely transmitted over the Internet.',
-    'Can I strip UTM tracking tags from URLs?' => 'Yes, URI Envoy includes an automated parameter cleaning inspector.'
-]) !!}
 @endpush
 
 @section('content')

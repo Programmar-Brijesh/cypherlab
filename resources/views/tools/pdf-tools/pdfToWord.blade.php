@@ -11,7 +11,6 @@
     'PDF Tools' => route('pdf.tools'),
     'PDF to Word' => route('pdf.to-word'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema(config('tools.pdf-to-word.faqs')) !!}
 @endpush
 
 @section('content')

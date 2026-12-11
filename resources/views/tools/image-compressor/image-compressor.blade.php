@@ -11,11 +11,6 @@
     'Tools' => route('home'),
     'Image Compressor' => route('tools.image-compressor'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema([
-    'Does image compression lower visual quality?' => 'Visual Forge uses smart lossy/lossless canvas compression to maximize file size savings while keeping image quality virtually indistinguishable to the human eye.',
-    'Is my image uploaded to any server?' => 'No! All compression runs 100% locally in your browser using HTML5 Canvas APIs. Your photos never leave your device.',
-    'What image formats are supported?' => 'JPEG, PNG, WebP, and GIF images are fully supported for compression.'
-]) !!}
 @endpush
 
 @section('content')

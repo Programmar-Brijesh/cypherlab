@@ -11,10 +11,6 @@
     'Tools' => route('home'),
     'Case Alchemy' => route('tools.case-alchemy'),
 ]) !!}
-{!! \App\Services\SeoService::generateFaqSchema([
-    'What text transformations are available?' => 'UPPERCASE, lowercase, Title Case, Sentence case, camelCase, kebab-case, snake_case, and Alternating case.',
-    'Is there any character limit?' => 'No! Thousands of lines of text can be converted instantly in memory.'
-]) !!}
 @endpush
 
 @section('content')
