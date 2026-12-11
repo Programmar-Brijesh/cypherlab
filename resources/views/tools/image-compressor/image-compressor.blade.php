@@ -581,6 +581,87 @@
             </div>
         </div>
 
+        <!-- TECHNICAL GUIDE & DOCUMENTATION -->
+        <section class="mt-5 pt-4" style="border-top: 1px solid rgba(168, 85, 247, 0.2);" aria-label="Image Compressor Technical Guide">
+            <div class="img-glass-card mb-4">
+                <h2 class="h4 fw-bold text-white mb-3">How the Browser-Based Image Compressor Works</h2>
+                <p style="color:var(--text-muted); font-size:0.93rem; line-height:1.7;">
+                    CypherLab's Image Compressor reduces JPEG, PNG, and WebP file sizes directly inside your browser using the HTML5 <code>&lt;canvas&gt;</code> API and <code>canvas.toBlob()</code>. When you drop an image, <code>FileReader</code> loads it into local browser memory, optionally resizes its pixel dimensions, and re-encodes it into your chosen output format without uploading a single byte to any server.
+                </p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-list-ol me-2"></i>Step-by-Step Usage</h3>
+                        <ol style="color:var(--text-muted); font-size:0.88rem; line-height:1.65; padding-left:1.2rem;">
+                            <li class="mb-1">Drop a <strong>JPEG</strong>, <strong>PNG</strong>, or <strong>WebP</strong> image (up to <strong>10 MB</strong>) into the upload zone.</li>
+                            <li class="mb-1">Adjust the <strong>Compression Quality</strong> slider (10%–100%, default 80%) or enable <strong>Target File Size (KB)</strong> (minimum 5 KB) to let the 12-step binary search pick the best quality automatically.</li>
+                            <li class="mb-1">Optionally enable <strong>Pixel Resizer</strong> with aspect-ratio lock to scale down oversized camera photos.</li>
+                            <li>Choose your output format (<strong>WebP</strong> is recommended for the smallest web payloads) and click <strong>Optimize &amp; Compress Image</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-microchip me-2"></i>Supported Formats &amp; Technical Limits</h3>
+                        <ul class="list-unstyled" style="color:var(--text-muted); font-size:0.88rem; line-height:1.65;">
+                            <li class="mb-1"><strong>Accepted Inputs:</strong> JPEG (<code>image/jpeg</code>), PNG (<code>image/png</code>), WebP (<code>image/webp</code>)</li>
+                            <li class="mb-1"><strong>Max File Size:</strong> 10 MB per image (enforced client-side)</li>
+                            <li class="mb-1"><strong>Output Formats:</strong> <code>.jpg</code>, <code>.png</code>, <code>.webp</code></li>
+                            <li class="mb-1"><strong>Target KB Mode:</strong> 12-iteration binary search down to 5 KB minimum</li>
+                            <li><strong>Execution:</strong> 100% local HTML5 Canvas &amp; <code>URL.createObjectURL()</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="img-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-wrench me-2 text-warning"></i>Common Issues &amp; Troubleshooting</h3>
+                        <ul style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-2"><strong>PNG file size did not shrink:</strong> HTML5 Canvas exports PNG losslessly and ignores the quality slider for PNG. Switch output format to <strong>WebP</strong> or <strong>JPEG</strong>, or enable <strong>Pixel Resizer</strong> to reduce dimensions.</li>
+                            <li class="mb-2"><strong>Target KB not reached:</strong> Very large high-resolution images may hit the 10% quality floor above your target KB. Enable <strong>Pixel Resizer</strong> first to lower width/height.</li>
+                            <li><strong>Unsupported format error:</strong> Convert GIF, BMP, or HEIC files to PNG/JPEG first before compressing.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="img-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-shield-alt me-2 text-success"></i>Privacy &amp; Practical Use Cases</h3>
+                        <p style="color:var(--text-muted); font-size:0.87rem; line-height:1.65;">
+                            Because compression runs entirely in your browser's JavaScript runtime, confidential screenshots, ID scans, and unreleased product photos never touch remote servers.
+                        </p>
+                        <ul style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-1">Shrinking hero banners and blog thumbnails to WebP for faster Largest Contentful Paint (LCP).</li>
+                            <li>Meeting strict 100 KB–500 KB upload limits on job portals and government forms.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="img-glass-card mb-4">
+                <h3 class="h6 fw-bold text-white mb-3"><i class="fas fa-question-circle me-2 text-info"></i>Frequently Asked Questions</h3>
+                <div class="mb-3">
+                    <h4 class="h6 text-white mb-1">Does compressing images upload them to CypherLab servers?</h4>
+                    <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">No. All reading, resizing, and re-encoding happens locally in your browser via HTML5 Canvas APIs.</p>
+                </div>
+                <div class="mb-3">
+                    <h4 class="h6 text-white mb-1">Which output format gives the smallest file size?</h4>
+                    <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">WebP typically produces the smallest files at equivalent visual quality, followed by JPEG for photographs.</p>
+                </div>
+                <div>
+                    <h4 class="h6 text-white mb-1">Why is there a 10 MB file size cap?</h4>
+                    <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">Decoding very large multi-megapixel bitmaps on a browser canvas consumes significant device RAM; the 10 MB limit prevents mobile browser tabs from crashing.</p>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <span style="color:var(--text-muted); font-size:0.8rem; font-weight:600; text-transform:uppercase;">Related Tools:</span>
+                <a href="{{ route('image.to-pdf') }}" class="btn btn-sm btn-outline-secondary text-white-50">Image to PDF Converter</a>
+                <a href="{{ route('tools.base64-image-encoder') }}" class="btn btn-sm btn-outline-secondary text-white-50">Base64 Image Encoder</a>
+                <a href="{{ route('pdf.compress') }}" class="btn btn-sm btn-outline-secondary text-white-50">PDF Compressor</a>
+                <a href="{{ route('tools.qr-generator') }}" class="btn btn-sm btn-outline-secondary text-white-50">QR Code Generator</a>
+            </div>
+        </section>
+
     </div>
 </div>
 

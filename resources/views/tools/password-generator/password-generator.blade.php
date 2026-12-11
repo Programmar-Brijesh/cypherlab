@@ -527,6 +527,72 @@
             </div>
         </div>
 
+        <!-- TECHNICAL GUIDE & DOCUMENTATION -->
+        <section class="mt-5 pt-4" style="border-top: 1px solid rgba(0, 212, 255, 0.18);" aria-label="Password Generator Technical Guide">
+            <div class="pass-glass-card mb-4">
+                <h2 class="h4 fw-bold text-white mb-3">Cryptographically Secure Password Generation with Web Crypto API</h2>
+                <p style="color:var(--text-muted); font-size:0.93rem; line-height:1.7;">
+                    CypherLab's Random Password Generator (Crypto Vault) generates passwords inside your browser using <code>window.crypto.getRandomValues()</code> with a <code>Uint32Array</code> buffer. Unlike predictable pseudo-random functions such as <code>Math.random()</code>, the Web Crypto API draws randomness from your operating system's cryptographically secure random number generator (CSPRNG), with zero network requests or server storage.
+                </p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-list-ol me-2"></i>How to Generate a Strong Password</h3>
+                        <ol style="color:var(--text-muted); font-size:0.88rem; line-height:1.65; padding-left:1.2rem;">
+                            <li class="mb-1">Set your desired <strong>Password Length</strong> between <strong>4 and 64 characters</strong> (16+ characters is recommended for sensitive accounts).</li>
+                            <li class="mb-1">Enable all four character pools: <strong>Uppercase (A–Z)</strong>, <strong>Lowercase (a–z)</strong>, <strong>Numbers (0–9)</strong>, and <strong>Symbols</strong>.</li>
+                            <li class="mb-1">Check the live <strong>Entropy Strength Score</strong> bar and click <strong>Regenerate</strong> for a fresh credential.</li>
+                            <li>Use the eye icon to mask/unmask on shared screens, then click <strong>Copy Password</strong> to save it in your password manager.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-cogs me-2"></i>Technical Specifications</h3>
+                        <ul class="list-unstyled" style="color:var(--text-muted); font-size:0.88rem; line-height:1.65;">
+                            <li class="mb-1"><strong>CSPRNG API:</strong> <code>crypto.getRandomValues(new Uint32Array(length))</code></li>
+                            <li class="mb-1"><strong>Length Range:</strong> 4 to 64 characters (default: 16)</li>
+                            <li class="mb-1"><strong>Character Pools:</strong> A–Z (26), a–z (26), 0–9 (10), Symbols (26)</li>
+                            <li class="mb-1"><strong>Strength Scoring:</strong> Evaluates length (&ge;8, &ge;12, &ge;16) and pool diversity up to 100%</li>
+                            <li><strong>Storage:</strong> Zero persistence — held only in browser RAM until refreshed</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="pass-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-shield-alt me-2 text-success"></i>Security Best Practices</h3>
+                        <ul style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-2"><strong>Never reuse passwords:</strong> Generate a unique 16–24+ character password per account, database user, or API secret.</li>
+                            <li class="mb-2"><strong>Some legacy forms reject symbols:</strong> If an external portal rejects characters like <code>&lt;</code> or <code>&gt;</code>, uncheck Symbols and increase length to 20+ characters.</li>
+                            <li><strong>Use a password manager:</strong> Copy generated credentials straight into an encrypted vault rather than plain-text notes.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="pass-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-question-circle me-2 text-info"></i>Frequently Asked Questions</h3>
+                        <div class="mb-2">
+                            <h4 class="h6 text-white mb-1">Are generated passwords logged or saved?</h4>
+                            <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">No. Generation happens locally via Web Crypto API and never leaves your browser.</p>
+                        </div>
+                        <div>
+                            <h4 class="h6 text-white mb-1">What happens if all character sets are unchecked?</h4>
+                            <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">The generator halts and prompts you to select at least one character set before generating.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <span style="color:var(--text-muted); font-size:0.8rem; font-weight:600; text-transform:uppercase;">Related Tools:</span>
+                <a href="{{ route('tools.base64-vanguard') }}" class="btn btn-sm btn-outline-secondary text-white-50">Base64 Encoder &amp; Decoder</a>
+                <a href="{{ route('tools.json-alchemist') }}" class="btn btn-sm btn-outline-secondary text-white-50">JSON Formatter &amp; Validator</a>
+                <a href="{{ route('tools.uri-envoy') }}" class="btn btn-sm btn-outline-secondary text-white-50">URL Encoder &amp; Decoder</a>
+                <a href="{{ route('blog.show', ['slug' => 'laravel-api-authentication-sanctum-vs-jwt']) }}" class="btn btn-sm btn-outline-secondary text-white-50">Guide: Laravel API Auth (Sanctum vs JWT)</a>
+            </div>
+        </section>
+
     </div>
 </div>
 

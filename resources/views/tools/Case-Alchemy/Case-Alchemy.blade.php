@@ -423,6 +423,70 @@
             </div>
         </div>
 
+        <!-- TECHNICAL GUIDE & DOCUMENTATION -->
+        <section class="mt-5 pt-4" style="border-top: 1px solid rgba(0, 212, 255, 0.18);" aria-label="Text Case Converter Guide">
+            <div class="case-glass-card mb-4">
+                <h2 class="h4 fw-bold text-white mb-3">Text Case Converter Modes &amp; Developer Naming Conventions</h2>
+                <p style="color:var(--text-muted); font-size:0.93rem; line-height:1.7;">
+                    CypherLab's Text Case Converter (Case Alchemy) transforms raw prose, headings, and code identifiers across 8 formatting modes in browser RAM. It includes live character and word counting, one-click clipboard copy, and plain-text (<code>.txt</code>) export with zero server uploads.
+                </p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-list-ol me-2"></i>Supported Case Modes</h3>
+                        <ul style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-1"><strong>UPPERCASE / lowercase:</strong> Normalizes entire blocks to all-caps or all-lowercase.</li>
+                            <li class="mb-1"><strong>Title Case:</strong> Capitalizes the first letter of each whitespace-delimited word.</li>
+                            <li class="mb-1"><strong>Sentence case:</strong> Capitalizes the first letter of sentences terminated by <code>.</code>, <code>!</code>, or <code>?</code>.</li>
+                            <li class="mb-1"><strong>camelCase:</strong> Ideal for JavaScript, TypeScript, and Java variable names.</li>
+                            <li class="mb-1"><strong>kebab-case / snake_case:</strong> Strips non-alphanumeric characters and joins words with <code>-</code> (URLs/CSS) or <code>_</code> (Python/SQL).</li>
+                            <li><strong>aLtErNaTe cAsE:</strong> Alternates uppercase and lowercase per alphabetic character.</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-code me-2"></i>Conversion Examples</h3>
+                        <pre style="background:#050811; border:1px solid rgba(0,212,255,0.18); border-radius:10px; padding:0.75rem; color:#e2e8f0; font-size:0.78rem; overflow-x:auto;"><code>Input:      user profile settings
+camelCase:  userProfileSettings
+kebab-case: user-profile-settings
+snake_case: user_profile_settings
+Title Case: User Profile Settings</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="case-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-wrench me-2 text-warning"></i>Troubleshooting Tips</h3>
+                        <ul style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-2"><strong>Sentence case requires punctuation:</strong> Text without ending punctuation (<code>.</code>, <code>!</code>, <code>?</code>) will not be matched by the sentence regex.</li>
+                            <li><strong>Punctuation in kebab/snake modes:</strong> Special symbols are stripped to produce clean URL slugs and database column names.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="case-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-question-circle me-2 text-info"></i>Frequently Asked Questions</h3>
+                        <div class="mb-2">
+                            <h4 class="h6 text-white mb-1">Is my text stored on any server?</h4>
+                            <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">No. All string transformations run locally in JavaScript in your browser.</p>
+                        </div>
+                        <div>
+                            <h4 class="h6 text-white mb-1">Can I download converted text?</h4>
+                            <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">Yes, click <strong>Download .txt</strong> to save the transformed output as a UTF-8 text file.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <span style="color:var(--text-muted); font-size:0.8rem; font-weight:600; text-transform:uppercase;">Related Tools:</span>
+                <a href="{{ route('tools.json-to-typescript-interface') }}" class="btn btn-sm btn-outline-secondary text-white-50">JSON to TypeScript</a>
+                <a href="{{ route('tools.uri-envoy') }}" class="btn btn-sm btn-outline-secondary text-white-50">URL Encoder &amp; Decoder</a>
+                <a href="{{ route('tools.base64-vanguard') }}" class="btn btn-sm btn-outline-secondary text-white-50">Base64 Encoder &amp; Decoder</a>
+            </div>
+        </section>
+
     </div>
 </div>
 

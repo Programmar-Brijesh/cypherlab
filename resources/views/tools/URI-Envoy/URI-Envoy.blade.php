@@ -479,6 +479,65 @@
             </div>
         </div>
 
+        <!-- TECHNICAL GUIDE & DOCUMENTATION -->
+        <section class="mt-5 pt-4" style="border-top: 1px solid rgba(0, 212, 255, 0.18);" aria-label="URL Encoder and Decoder Technical Guide">
+            <div class="uri-glass-card mb-4">
+                <h2 class="h4 fw-bold text-white mb-3">URL Encoding, Query Parameter Parsing &amp; UTM Cleaning Guide</h2>
+                <p style="color:var(--text-muted); font-size:0.93rem; line-height:1.7;">
+                    CypherLab's URL Encoder &amp; Decoder (URI Envoy) combines percent-encoding, URL structure parsing, UTM tracking parameter removal, API snippet generation (<code>cURL</code> and <code>fetch()</code>), and instant QR preview in one client-side workspace. All parsing runs locally using the browser's native <code>URL</code>, <code>encodeURI()</code>, and <code>encodeURIComponent()</code> APIs.
+                </p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-exchange-alt me-2"></i><code>encodeURI()</code> vs. <code>encodeURIComponent()</code></h3>
+                        <ul style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-2"><strong><code>encodeURI()</code>:</strong> Encodes spaces and unsafe characters while preserving full-URL delimiters (<code>:</code>, <code>/</code>, <code>?</code>, <code>&amp;</code>, <code>=</code>). Use for complete URLs.</li>
+                            <li><strong><code>encodeURIComponent()</code>:</strong> Encodes reserved delimiters too (<code>/</code> → <code>%2F</code>, <code>?</code> → <code>%3F</code>). Use for individual query parameter values.</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-broom me-2"></i>Automated Tracking Parameter Stripping</h3>
+                        <p style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; margin-bottom:0;">
+                            The <strong>Clean URL</strong> tab and <strong>Strip UTM</strong> button remove common marketing trackers—<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code>, <code>utm_content</code>, <code>fbclid</code>, <code>gclid</code>, and <code>ref</code>—leaving clean canonical URLs ready for sharing or testing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="uri-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-exclamation-triangle me-2 text-warning"></i>Common URL Errors</h3>
+                        <ul style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-2"><strong>Invalid URL string syntax:</strong> The URL Structure Inspector requires a scheme (e.g. <code>https://</code>). Bare paths or plain text still work in the Encode/Decode tab.</li>
+                            <li><strong>URI malformed on decode:</strong> Occurs when a percent sign (<code>%</code>) is not followed by two valid hexadecimal digits.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="uri-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-question-circle me-2 text-info"></i>Frequently Asked Questions</h3>
+                        <div class="mb-2">
+                            <h4 class="h6 text-white mb-1">Are my internal API URLs or query tokens logged?</h4>
+                            <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">No. Parsing, encoding, and UTM stripping execute locally inside your browser without server transmission.</p>
+                        </div>
+                        <div>
+                            <h4 class="h6 text-white mb-1">How do I encode binary tokens for URLs?</h4>
+                            <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">Use our <a href="{{ route('tools.url-safe-base64') }}" class="text-info">URL-Safe Base64 (Base64URL)</a> utility for JWTs and RFC 4648 §5 tokens.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <span style="color:var(--text-muted); font-size:0.8rem; font-weight:600; text-transform:uppercase;">Related Tools:</span>
+                <a href="{{ route('tools.url-safe-base64') }}" class="btn btn-sm btn-outline-secondary text-white-50">URL-Safe Base64</a>
+                <a href="{{ route('tools.base64-vanguard') }}" class="btn btn-sm btn-outline-secondary text-white-50">Base64 Encoder &amp; Decoder</a>
+                <a href="{{ route('tools.json-alchemist') }}" class="btn btn-sm btn-outline-secondary text-white-50">JSON Formatter &amp; Validator</a>
+                <a href="{{ route('tools.qr-generator') }}" class="btn btn-sm btn-outline-secondary text-white-50">QR Code Generator</a>
+            </div>
+        </section>
+
     </div>
 </div>
 

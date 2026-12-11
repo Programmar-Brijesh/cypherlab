@@ -471,6 +471,84 @@
         <!-- BOTTOM ADVERTISEMENT (MEDIUM RECTANGLE) -->
         <x-ads.rectangle class="my-5" />
 
+        <!-- TECHNICAL GUIDE & DOCUMENTATION -->
+        <section class="mt-4 pt-4" style="border-top: 1px solid rgba(6, 247, 227, 0.18);" aria-label="JSON Formatter Technical Guide">
+            <div class="json-glass-card mb-4">
+                <h2 class="h4 fw-bold text-white mb-3">Online JSON Formatter, Validator &amp; Minifier Guide</h2>
+                <p style="color:var(--text-muted); font-size:0.93rem; line-height:1.7;">
+                    CypherLab's JSON Formatter &amp; Validator (JSON Alchemist) parses raw JSON strings in your browser using the native JavaScript <code>JSON.parse()</code> and <code>JSON.stringify()</code> engine. Whether you are inspecting minified REST API responses, debugging malformed webhook payloads, or stripping whitespace before deployment, all formatting runs locally without transmitting data over the network.
+                </p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-list-ol me-2"></i>How to Format &amp; Validate JSON</h3>
+                        <ol style="color:var(--text-muted); font-size:0.88rem; line-height:1.65; padding-left:1.2rem;">
+                            <li class="mb-1">Paste your JSON payload into the <strong>Input Payload</strong> editor, or click <strong>Sample</strong> to load an example object.</li>
+                            <li class="mb-1">Click <strong>Beautify</strong> to pretty-print with 2-space indentation and color-coded syntax highlighting for keys, strings, numbers, booleans, and <code>null</code>.</li>
+                            <li class="mb-1">Click <strong>Minify</strong> to strip all non-essential whitespace for compact API transport.</li>
+                            <li>Click <strong>Validate</strong> to check syntax and view parser error details, then <strong>Copy</strong> or <strong>Download .json</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-code me-2"></i>Example: Minified vs. Beautified</h3>
+                        <pre style="background:#050811; border:1px solid rgba(6,247,227,0.18); border-radius:10px; padding:0.75rem; color:#e2e8f0; font-size:0.78rem; overflow-x:auto;"><code>// Minified Input
+{"service":"CypherLab","status":200,"valid":true}
+
+// Beautified Output (2-space indent)
+{
+  "service": "CypherLab",
+  "status": 200,
+  "valid": true
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="json-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-exclamation-triangle me-2 text-warning"></i>Common JSON Syntax Errors</h3>
+                        <ul style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-2"><strong>Trailing commas:</strong> <code>{"a": 1,}</code> is valid in JavaScript objects but invalid in JSON. Remove the final comma.</li>
+                            <li class="mb-2"><strong>Single quotes or unquoted keys:</strong> JSON requires double quotes (<code>"key": "value"</code>) around both property names and strings.</li>
+                            <li><strong>Comments inside JSON:</strong> Standard JSON does not permit <code>//</code> or <code>/* */</code> comments.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="json-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-shield-alt me-2 text-success"></i>Privacy &amp; Engineering Use Cases</h3>
+                        <p style="color:var(--text-muted); font-size:0.87rem; line-height:1.65;">
+                            API tokens, user records, and internal configuration files stay strictly in your browser's local memory—nothing is logged or sent to external servers.
+                        </p>
+                        <ul style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-1">Debugging Laravel/Node.js API responses and Sanctum/JWT payloads.</li>
+                            <li>Preparing compact JSON configuration blocks for environment variables or CI/CD pipelines.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="json-glass-card mb-4">
+                <h3 class="h6 fw-bold text-white mb-3"><i class="fas fa-question-circle me-2 text-info"></i>Frequently Asked Questions</h3>
+                <div class="mb-3">
+                    <h4 class="h6 text-white mb-1">Is my JSON payload sent to a backend server?</h4>
+                    <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">No. All parsing, syntax highlighting, minification, and `.json` file downloads execute 100% client-side in JavaScript.</p>
+                </div>
+                <div>
+                    <h4 class="h6 text-white mb-1">When should I use the specialized RFC 8259 Validator or JSON to TypeScript tools?</h4>
+                    <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">Use this page for fast formatting, minifying, and syntax checks; use the <a href="{{ route('tools.json-validator-rfc8259') }}" class="text-info">RFC 8259 Validator</a> for line/column diagnostics or <a href="{{ route('tools.json-to-typescript-interface') }}" class="text-info">JSON to TypeScript</a> to generate typed interfaces.</p>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <span style="color:var(--text-muted); font-size:0.8rem; font-weight:600; text-transform:uppercase;">Related Resources:</span>
+                <a href="{{ route('tools.base64-vanguard') }}" class="btn btn-sm btn-outline-secondary text-white-50">Base64 Encoder &amp; Decoder</a>
+                <a href="{{ route('tools.uri-envoy') }}" class="btn btn-sm btn-outline-secondary text-white-50">URL Encoder &amp; Decoder</a>
+                <a href="{{ route('blog.show', ['slug' => 'laravel-api-authentication-sanctum-vs-jwt']) }}" class="btn btn-sm btn-outline-secondary text-white-50">Guide: Laravel API Auth (Sanctum vs JWT)</a>
+            </div>
+        </section>
+
     </div>
 </div>
 

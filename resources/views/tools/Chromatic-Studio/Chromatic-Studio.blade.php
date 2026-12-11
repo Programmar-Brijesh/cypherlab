@@ -568,6 +568,68 @@
             </button>
         </div>
 
+        <!-- TECHNICAL GUIDE & DOCUMENTATION -->
+        <section class="mt-5 pt-4" style="border-top: 1px solid rgba(0, 212, 255, 0.18);" aria-label="HTML Color Picker and CSS Palette Guide">
+            <div class="chroma-glass-card mb-4">
+                <h2 class="h4 fw-bold text-white mb-3">HTML Color Picker, WCAG Contrast &amp; CSS Token Studio</h2>
+                <p style="color:var(--text-muted); font-size:0.93rem; line-height:1.7;">
+                    CypherLab's HTML Color Picker &amp; CSS Palette Studio (Chromatic Studio) helps frontend developers and UI designers pick HEX colors, convert them to RGB and HSL in real time, preview harmonious analogous palettes on a live website mockup, and export ready-to-use CSS <code>:root</code> custom properties, Tailwind CSS config blocks, or JSON design tokens—all 100% client-side.
+                </p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-list-ol me-2"></i>How to Build &amp; Export a Palette</h3>
+                        <ol style="color:var(--text-muted); font-size:0.88rem; line-height:1.65; padding-left:1.2rem;">
+                            <li class="mb-1">Pick a base color with the native color input or paste a 6-digit <strong>HEX</strong> code (e.g. <code>#00D4FF</code>), or select a website category preset.</li>
+                            <li class="mb-1">Inspect the automatically calculated <strong>RGB</strong>, <strong>HSL</strong>, and <strong>Analogous</strong> swatches plus the generated <code>linear-gradient</code> CSS.</li>
+                            <li class="mb-1">Preview typography and button legibility on the <strong>Live Website UI Mockup</strong> with the WCAG contrast badge.</li>
+                            <li>Export via <strong>Copy CSS Variables</strong>, <strong>Copy Tailwind Config</strong>, or <strong>Download Tokens .json</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-code me-2"></i>Example: Exported CSS Variables</h3>
+                        <pre style="background:#050811; border:1px solid rgba(0,212,255,0.18); border-radius:10px; padding:0.75rem; color:#e2e8f0; font-size:0.78rem; overflow-x:auto;"><code>:root {
+  --color-primary: #00D4FF;
+  --color-secondary: #A855F7;
+  --color-accent: #06F7E3;
+  --color-bg: #070913;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="chroma-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-universal-access me-2 text-success"></i>Accessibility &amp; Contrast Notes</h3>
+                        <p style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; margin-bottom:0;">
+                            WCAG 2.1 requires a minimum contrast ratio of <strong>4.5:1</strong> for normal body text (AA) and <strong>7:1</strong> for enhanced contrast (AAA). Always verify button text against primary brand backgrounds before shipping UI themes.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="chroma-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-question-circle me-2 text-info"></i>Frequently Asked Questions</h3>
+                        <div class="mb-2">
+                            <h4 class="h6 text-white mb-1">Which color formats are supported?</h4>
+                            <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">HEX, RGB, HSL, CSS linear gradients, CSS custom properties, and Tailwind color config objects.</p>
+                        </div>
+                        <div>
+                            <h4 class="h6 text-white mb-1">Are my custom brand colors saved on a server?</h4>
+                            <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">No. All color math, contrast checks, and token exports run locally in your browser.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <span style="color:var(--text-muted); font-size:0.8rem; font-weight:600; text-transform:uppercase;">Related Tools:</span>
+                <a href="{{ route('tools.qr-generator') }}" class="btn btn-sm btn-outline-secondary text-white-50">QR Code Generator</a>
+                <a href="{{ route('tools.image-compressor') }}" class="btn btn-sm btn-outline-secondary text-white-50">Image Compressor</a>
+                <a href="{{ route('tools.case-alchemy') }}" class="btn btn-sm btn-outline-secondary text-white-50">Text Case Converter</a>
+            </div>
+        </section>
+
     </div>
 </div>
 

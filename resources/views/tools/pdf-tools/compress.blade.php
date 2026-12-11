@@ -139,6 +139,70 @@
                 </div>
             </div>
         </div>
+
+        <!-- TECHNICAL GUIDE & DOCUMENTATION -->
+        <section class="mt-4 pt-2" aria-label="PDF Compressor Technical Guide">
+            <div class="tool-box mb-4">
+                <h2 class="h4 fw-bold text-white mb-3">How the Online PDF Compressor Reduces File Size</h2>
+                <p class="text-white-50" style="font-size:0.93rem; line-height:1.7;">
+                    CypherLab's PDF Compressor shrinks large PDF documents using server-side <strong>Ghostscript</strong> optimization and page-count inspection via <strong>FPDI</strong>. Upload a PDF up to <strong>50 MB</strong>, choose either a compression preset (<em>Low</em>, <em>Medium</em>, or <em>High</em> with optional quality tuning) or a specific <strong>Target File Size (KB)</strong>, compare original vs. compressed size, and rename your file before downloading.
+                </p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-list-ol me-2"></i>Step-by-Step Usage</h3>
+                        <ol class="text-white-50" style="font-size:0.88rem; line-height:1.65; padding-left:1.2rem;">
+                            <li class="mb-1">Drop a single <code>.pdf</code> file (maximum <strong>50 MB</strong>) into the upload box.</li>
+                            <li class="mb-1">Select a <strong>Preset</strong> (<code>low</code>, <code>medium</code>, or <code>high</code>) or switch to <strong>Target Size</strong> (minimum <strong>10 KB</strong>).</li>
+                            <li class="mb-1">Click <strong>Compress PDF</strong> to run optimization and view the percentage saved.</li>
+                            <li>Optionally customize the output filename and click <strong>Download</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-microchip me-2"></i>Specifications &amp; Privacy</h3>
+                        <ul class="list-unstyled text-white-50" style="font-size:0.88rem; line-height:1.65;">
+                            <li class="mb-1"><strong>Accepted Format:</strong> PDF (<code>.pdf</code>) up to 50 MB</li>
+                            <li class="mb-1"><strong>Processing Engine:</strong> Server-side Ghostscript &amp; FPDI in UUID-isolated temp storage</li>
+                            <li class="mb-1"><strong>Target Size Floor:</strong> 10 KB minimum</li>
+                            <li><strong>Transport Security:</strong> Encrypted over HTTPS during upload and download</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="tool-box h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-wrench me-2 text-warning"></i>Troubleshooting</h3>
+                        <ul class="text-white-50" style="font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-2"><strong>Minimal size reduction on text-only PDFs:</strong> PDFs made purely of vector text and fonts are already compact; compression achieves the largest savings on PDFs with embedded high-resolution photos.</li>
+                            <li><strong>Upload rejected over 50 MB:</strong> Split very large manuals first with <a href="{{ route('pdf.split') }}" class="text-info">PDF Splitter</a>, then compress each section.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="tool-box h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-question-circle me-2 text-info"></i>Frequently Asked Questions</h3>
+                        <div class="mb-2">
+                            <h4 class="h6 text-white mb-1">Does compressing a PDF hurt text sharpness?</h4>
+                            <p class="text-white-50" style="font-size:0.86rem; margin:0;">Vector text remains sharp while embedded raster images are downsampled according to your chosen preset.</p>
+                        </div>
+                        <div>
+                            <h4 class="h6 text-white mb-1">Can I compress individual images before making a PDF?</h4>
+                            <p class="text-white-50" style="font-size:0.86rem; margin:0;">Yes—use our browser-based <a href="{{ route('tools.image-compressor') }}" class="text-info">Image Compressor</a> first, then bundle them with <a href="{{ route('image.to-pdf') }}" class="text-info">Image to PDF</a>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <span class="text-white-50" style="font-size:0.8rem; font-weight:600; text-transform:uppercase;">Related PDF Tools:</span>
+                <a href="{{ route('pdf.tools') }}" class="btn btn-sm btn-outline-secondary text-white-50">PDF Tools Hub</a>
+                <a href="{{ route('pdf.merge') }}" class="btn btn-sm btn-outline-secondary text-white-50">PDF Merger</a>
+                <a href="{{ route('pdf.split') }}" class="btn btn-sm btn-outline-secondary text-white-50">PDF Splitter</a>
+                <a href="{{ route('tools.image-compressor') }}" class="btn btn-sm btn-outline-secondary text-white-50">Image Compressor</a>
+            </div>
+        </section>
     </div>
 </div>
 

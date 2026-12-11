@@ -306,6 +306,68 @@
                 </div>
             </div>
         </div>
+
+        <!-- TECHNICAL GUIDE & DOCUMENTATION -->
+        <section class="mt-4 pt-2" aria-label="PDF to Word Converter Technical Guide">
+            <div class="tool-box mb-4">
+                <h2 class="h4 fw-bold text-white mb-3">How the Online PDF to Word (DOCX) Converter Works</h2>
+                <p class="text-white-50" style="font-size:0.93rem; line-height:1.7;">
+                    CypherLab's PDF to Word Converter transforms text-based PDF documents into editable Microsoft Word (<code>.docx</code>) files. On the server, it parses embedded text streams per page using <strong>Smalot PdfParser</strong> and packages clean OpenXML paragraphs into a standard <code>.docx</code> archive via PHP's <strong>ZipArchive</strong>.
+                </p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-list-ol me-2"></i>How to Convert PDF to DOCX</h3>
+                        <ol class="text-white-50" style="font-size:0.88rem; line-height:1.65; padding-left:1.2rem;">
+                            <li class="mb-1">Drop a PDF document (up to <strong>20 MB</strong>) into the upload zone.</li>
+                            <li class="mb-1">Click <strong>Convert to Word</strong> to extract text paragraphs into an editable <code>.docx</code> structure.</li>
+                            <li>Review the generated file size, customize the filename if needed, and click <strong>Download DOCX</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-microchip me-2"></i>Technical Specifications</h3>
+                        <ul class="list-unstyled text-white-50" style="font-size:0.88rem; line-height:1.65;">
+                            <li class="mb-1"><strong>Accepted Input:</strong> Standard text-based PDF (<code>.pdf</code>), max <strong>20 MB</strong></li>
+                            <li class="mb-1"><strong>Output Format:</strong> Editable OpenXML Word document (<code>.docx</code>)</li>
+                            <li class="mb-1"><strong>Extraction Engine:</strong> Server-side <code>Smalot\PdfParser</code> + <code>ZipArchive</code></li>
+                            <li><strong>Transport Security:</strong> HTTPS-encrypted upload and download</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="tool-box h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-exclamation-triangle me-2 text-warning"></i>Scanned PDFs &amp; Troubleshooting</h3>
+                        <ul class="text-white-50" style="font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-2"><strong>Blank or minimal text in DOCX:</strong> If your PDF is a scanned image without selectable text, standard text parsing cannot read pixels. Use our <a href="{{ route('pdf.ocr') }}" class="text-info">PDF OCR Reader</a> to extract text from scanned pages.</li>
+                            <li><strong>File exceeds 20 MB:</strong> Shrink it first with <a href="{{ route('pdf.compress') }}" class="text-info">PDF Compressor</a> or extract specific pages using <a href="{{ route('pdf.split') }}" class="text-info">PDF Splitter</a>.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="tool-box h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-question-circle me-2 text-info"></i>Frequently Asked Questions</h3>
+                        <div class="mb-2">
+                            <h4 class="h6 text-white mb-1">Can I edit the downloaded DOCX in Microsoft Word or Google Docs?</h4>
+                            <p class="text-white-50" style="font-size:0.86rem; margin:0;">Yes. The output is a standard OpenXML <code>.docx</code> file compatible with Microsoft Word, LibreOffice Writer, and Google Docs.</p>
+                        </div>
+                        <div>
+                            <h4 class="h6 text-white mb-1">Need to convert Word back to PDF?</h4>
+                            <p class="text-white-50" style="font-size:0.86rem; margin:0;">Use our <a href="{{ route('word.to-pdf') }}" class="text-info">Word to PDF Converter</a> to turn <code>.doc</code> or <code>.docx</code> files back into PDFs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <span class="text-white-50" style="font-size:0.8rem; font-weight:600; text-transform:uppercase;">Related PDF Tools:</span>
+                <a href="{{ route('word.to-pdf') }}" class="btn btn-sm btn-outline-secondary text-white-50">Word to PDF Converter</a>
+                <a href="{{ route('pdf.ocr') }}" class="btn btn-sm btn-outline-secondary text-white-50">PDF OCR Reader</a>
+                <a href="{{ route('pdf.tools') }}" class="btn btn-sm btn-outline-secondary text-white-50">PDF Tools Hub</a>
+            </div>
+        </section>
     </div>
 </div>
 

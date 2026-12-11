@@ -461,6 +461,66 @@
         <!-- BOTTOM ADVERTISEMENT (MEDIUM RECTANGLE) -->
         <x-ads.rectangle class="my-5" />
 
+        <!-- TECHNICAL GUIDE & DOCUMENTATION -->
+        <section class="mt-4 pt-4" style="border-top: 1px solid rgba(0, 212, 255, 0.18);" aria-label="Base64 Encoder and Decoder Technical Guide">
+            <div class="b64-glass-card mb-4">
+                <h2 class="h4 fw-bold text-white mb-3">UTF-8 Safe Base64 Encoding &amp; Decoding Guide</h2>
+                <p style="color:var(--text-muted); font-size:0.93rem; line-height:1.7;">
+                    CypherLab's Base64 Encoder &amp; Decoder (Base64 Vanguard) converts plain text into ASCII-safe Base64 strings and decodes Base64 payloads back into readable text inside your browser. Unlike naive implementations that call <code>btoa()</code> or <code>atob()</code> directly on strings and fail on non-ASCII characters, this tool encodes text into UTF-8 bytes via <code>TextEncoder</code> first and decodes via <code>TextDecoder('utf-8')</code>, preserving emojis and international alphabets.
+                </p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-list-ol me-2"></i>How to Use</h3>
+                        <ol style="color:var(--text-muted); font-size:0.88rem; line-height:1.65; padding-left:1.2rem;">
+                            <li class="mb-1">Paste plain text (or click <strong>Sample</strong>) into the <strong>Input Content</strong> box.</li>
+                            <li class="mb-1">Click <strong>Encode Base64</strong> to convert UTF-8 text into standard Base64, or <strong>Decode Base64</strong> to restore original text.</li>
+                            <li class="mb-1">Verify the live status badge (<code>ENCODED</code>, <code>DECODED</code>, or <code>INVALID BASE64</code>).</li>
+                            <li>Click <strong>Copy</strong> or <strong>Download .txt</strong> to export the result.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-code me-2"></i>Example: Standard vs. UTF-8 Base64</h3>
+                        <pre style="background:#050811; border:1px solid rgba(0,212,255,0.18); border-radius:10px; padding:0.75rem; color:#e2e8f0; font-size:0.78rem; overflow-x:auto;"><code>Plain Text: CypherLab 🔥
+Base64:     Q3lwaGVyTGFiIPCflKU=</code></pre>
+                        <p style="color:var(--text-muted); font-size:0.82rem; margin-bottom:0;">Uses standard RFC 4648 alphabet (<code>A–Z</code>, <code>a–z</code>, <code>0–9</code>, <code>+</code>, <code>/</code>, and <code>=</code> padding).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="b64-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-exclamation-triangle me-2 text-warning"></i>Common Errors &amp; Troubleshooting</h3>
+                        <ul style="color:var(--text-muted); font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-2"><strong>Invalid Base64 String format:</strong> Ensure the input does not contain unencoded spaces, line breaks, or URL-safe <code>-</code> / <code>_</code> characters. For JWTs or URLs, use our <a href="{{ route('tools.url-safe-base64') }}" class="text-info">URL-Safe Base64</a> tool.</li>
+                            <li><strong>Encoding vs. Encryption:</strong> Base64 is a reversible encoding format, not encryption. Anyone can decode a Base64 string without a secret key.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="b64-glass-card h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-question-circle me-2 text-info"></i>Frequently Asked Questions</h3>
+                        <div class="mb-2">
+                            <h4 class="h6 text-white mb-1">Is my input sent to any server?</h4>
+                            <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">No. Encoding and decoding execute locally in browser memory using <code>TextEncoder</code> and <code>TextDecoder</code>.</p>
+                        </div>
+                        <div>
+                            <h4 class="h6 text-white mb-1">Can I encode images to Base64 Data URIs?</h4>
+                            <p style="color:var(--text-muted); font-size:0.86rem; margin:0;">Yes—use the dedicated <a href="{{ route('tools.base64-image-encoder') }}" class="text-info">Base64 Image Encoder</a> for PNG, JPEG, WebP, and SVG files.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <span style="color:var(--text-muted); font-size:0.8rem; font-weight:600; text-transform:uppercase;">Related Tools:</span>
+                <a href="{{ route('tools.uri-envoy') }}" class="btn btn-sm btn-outline-secondary text-white-50">URL Encoder &amp; Decoder</a>
+                <a href="{{ route('tools.json-alchemist') }}" class="btn btn-sm btn-outline-secondary text-white-50">JSON Formatter &amp; Validator</a>
+                <a href="{{ route('tools.password-generator') }}" class="btn btn-sm btn-outline-secondary text-white-50">Random Password Generator</a>
+            </div>
+        </section>
+
     </div>
 </div>
 

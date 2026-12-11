@@ -418,6 +418,69 @@
                 </div>
             </div>
         </div>
+
+        <!-- TECHNICAL GUIDE & DOCUMENTATION -->
+        <section class="mt-4 pt-2" aria-label="PDF Watermark Generator Technical Guide">
+            <div class="tool-box mb-4">
+                <h2 class="h4 fw-bold text-white mb-3">How to Add Text or Image Watermarks to PDFs</h2>
+                <p class="text-white-50" style="font-size:0.93rem; line-height:1.7;">
+                    CypherLab's PDF Watermark Generator embeds custom text stamps (such as <em>CONFIDENTIAL</em> or <em>DRAFT</em>) or image logos into PDF pages using server-side <strong>mPDF</strong> stream rendering. After applying the watermark, the controller immediately deletes the temporary uploaded source directory from local disk.
+                </p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-list-ol me-2"></i>Step-by-Step Usage</h3>
+                        <ol class="text-white-50" style="font-size:0.88rem; line-height:1.65; padding-left:1.2rem;">
+                            <li class="mb-1">Upload a PDF document (up to <strong>20 MB</strong>) into the drop zone.</li>
+                            <li class="mb-1">Choose a <strong>Text</strong> or <strong>Image</strong> watermark and customize opacity, rotation angle, position, and target page range (e.g. <code>all</code> or specific pages).</li>
+                            <li class="mb-1">Click <strong>Apply Watermark</strong> to embed the overlay into the PDF pages.</li>
+                            <li>Rename your output file if desired and click <strong>Download PDF</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 fw-bold text-info mb-2"><i class="fas fa-microchip me-2"></i>Technical Specifications &amp; Privacy</h3>
+                        <ul class="list-unstyled text-white-50" style="font-size:0.88rem; line-height:1.65;">
+                            <li class="mb-1"><strong>Accepted Input:</strong> PDF (<code>.pdf</code>), max <strong>20 MB</strong></li>
+                            <li class="mb-1"><strong>Rendering Engine:</strong> Server-side <code>mPDF</code> PDF stream import &amp; overlay</li>
+                            <li class="mb-1"><strong>Controls:</strong> Text/Image mode, opacity, rotation, placement, and page range</li>
+                            <li><strong>Source Cleanup:</strong> Uploaded source directory is deleted right after watermark processing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <div class="tool-box h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-briefcase me-2 text-success"></i>Practical Use Cases</h3>
+                        <ul class="text-white-50" style="font-size:0.87rem; line-height:1.65; padding-left:1.1rem; margin-bottom:0;">
+                            <li class="mb-2">Stamping <strong>DRAFT</strong>, <strong>CONFIDENTIAL</strong>, or <strong>DO NOT DISTRIBUTE</strong> on client proposals and legal reviews.</li>
+                            <li>Adding subtle brand logos onto downloadable ebooks, invoices, and portfolios.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="tool-box h-100">
+                        <h3 class="h6 fw-bold text-white mb-2"><i class="fas fa-question-circle me-2 text-info"></i>Frequently Asked Questions</h3>
+                        <div class="mb-2">
+                            <h4 class="h6 text-white mb-1">Can I watermark only specific pages?</h4>
+                            <p class="text-white-50" style="font-size:0.86rem; margin:0;">Yes. Specify <code>all</code> or target page ranges in the watermark settings before applying.</p>
+                        </div>
+                        <div>
+                            <h4 class="h6 text-white mb-1">Can I merge or compress the watermarked PDF afterward?</h4>
+                            <p class="text-white-50" style="font-size:0.86rem; margin:0;">Yes—use <a href="{{ route('pdf.compress') }}" class="text-info">PDF Compressor</a> or <a href="{{ route('pdf.merge') }}" class="text-info">PDF Merger</a> on the downloaded file.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap align-items-center">
+                <span class="text-white-50" style="font-size:0.8rem; font-weight:600; text-transform:uppercase;">Related PDF Tools:</span>
+                <a href="{{ route('pdf.tools') }}" class="btn btn-sm btn-outline-secondary text-white-50">PDF Tools Hub</a>
+                <a href="{{ route('pdf.merge') }}" class="btn btn-sm btn-outline-secondary text-white-50">PDF Merger</a>
+                <a href="{{ route('pdf.compress') }}" class="btn btn-sm btn-outline-secondary text-white-50">PDF Compressor</a>
+            </div>
+        </section>
     </div>
 </div>
 
