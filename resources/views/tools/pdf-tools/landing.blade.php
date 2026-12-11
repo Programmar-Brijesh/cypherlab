@@ -419,6 +419,8 @@
                 <a href="{{ route('pdf.ocr') }}" class="pdf-btn-launch">Launch OCR Reader <i class="fas fa-arrow-right"></i></a>
             </div>
 
+            {{-- Hidden from /pdf-tools UI via Blade conditional; backend /pdf-compress remains intact --}}
+            @if (false)
             <!-- 6. PDF COMPRESSOR -->
             <div class="pdf-card">
                 <div class="pdf-card-top">
@@ -433,6 +435,7 @@
                 </ul>
                 <a href="{{ route('pdf.compress') }}" class="pdf-btn-launch pdf-btn-disabled">Under Maintenance</a>
             </div>
+            @endif
 
         </div>
 
