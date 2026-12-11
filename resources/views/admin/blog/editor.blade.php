@@ -12,10 +12,10 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/split.js/1.6.5/split.min.js"></script>
 
-    <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
+    <link href="{{ \App\Services\AssetService::url('assets/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ \App\Services\AssetService::url('assets/css/style.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/css/blog-editor.css') }}">
-    <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ \App\Services\AssetService::url('assets/js/bootstrap.bundle.min.js') }}"></script>
     
     <style>
         body.weblixo-dark-theme {

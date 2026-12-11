@@ -454,7 +454,7 @@
         margin-bottom: 0.85rem;
     }
 
-    .feature-box h4 {
+    .feature-box h3 {
         font-size: 1.05rem;
         font-weight: 700;
         color: #ffffff;
@@ -473,11 +473,36 @@
         .saas-stats-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+    @media (max-width: 768px) {
+        .saas-hero,
+        .saas-search-input,
+        .saas-stats-grid {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        .saas-hero { background-color: rgba(15, 23, 42, 0.96); }
+        .saas-stats-grid { background-color: rgba(10, 15, 30, 0.94); }
+    }
+
+    .featured-tool-card:focus-visible,
+    .saas-tool-card:focus-visible {
+        outline: 2px solid var(--neon-blue);
+        outline-offset: 2px;
+    }
+
     @media (max-width: 576px) {
         .saas-hero { padding: 2rem 1rem 1.75rem; }
         .saas-hero-title { font-size: 1.8rem; }
         .saas-stats-grid { grid-template-columns: 1fr; }
         .tools-catalog-grid { grid-template-columns: 1fr; }
+        .tool-pill {
+            min-height: 44px;
+            min-width: 44px;
+            padding: 10px 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
     }
 </style>
 
@@ -515,19 +540,19 @@
     <!-- METRIC STRIP -->
     <div class="saas-stats-grid">
         <div class="stat-box">
-            <div class="stat-val"><i class="fas fa-bolt text-cyan me-1"></i> &lt; 10ms</div>
+            <div class="stat-val"><i class="fas fa-bolt text-cyan me-1" aria-hidden="true"></i> &lt; 10ms</div>
             <div class="stat-lbl">Client Processing</div>
         </div>
         <div class="stat-box">
-            <div class="stat-val"><i class="fas fa-shield-alt text-cyan me-1"></i> 100%</div>
+            <div class="stat-val"><i class="fas fa-shield-alt text-cyan me-1" aria-hidden="true"></i> 100%</div>
             <div class="stat-lbl">Privacy First</div>
         </div>
         <div class="stat-box">
-            <div class="stat-val"><i class="fas fa-infinity text-cyan me-1"></i> Unlimited</div>
+            <div class="stat-val"><i class="fas fa-infinity text-cyan me-1" aria-hidden="true"></i> Unlimited</div>
             <div class="stat-lbl">Free Access</div>
         </div>
         <div class="stat-box">
-            <div class="stat-val"><i class="fas fa-server text-cyan me-1"></i> 99.99%</div>
+            <div class="stat-val"><i class="fas fa-server text-cyan me-1" aria-hidden="true"></i> 99.99%</div>
             <div class="stat-lbl">Uptime Status</div>
         </div>
     </div>
@@ -541,39 +566,39 @@
 
     <div class="featured-tools-grid">
         <a href="{{ route('tools.qr-generator') }}" class="featured-tool-card" data-category="developer media" data-tags="qr code generator vector SVG logo">
-            <div class="tool-icon-box"><i class="fas fa-qrcode"></i></div>
+            <div class="tool-icon-box"><i class="fas fa-qrcode" aria-hidden="true"></i></div>
             <h3 class="tool-card-title">QR Code Generator <small style="display:block; font-size:0.75rem; color:var(--text-muted); font-weight:400;">QR Architect</small></h3>
             <p class="tool-card-desc">Create high-definition customizable QR codes with custom colors, logo embedding, and SVG/PNG vector exports.</p>
             <div class="tool-sub-tags">
-                <span class="sub-tag"><i class="fas fa-check me-1"></i>SVG Export</span>
-                <span class="sub-tag"><i class="fas fa-check me-1"></i>Logo Embed</span>
-                <span class="sub-tag"><i class="fas fa-check me-1"></i>Vector HD</span>
+                <span class="sub-tag"><i class="fas fa-check me-1" aria-hidden="true"></i>SVG Export</span>
+                <span class="sub-tag"><i class="fas fa-check me-1" aria-hidden="true"></i>Logo Embed</span>
+                <span class="sub-tag"><i class="fas fa-check me-1" aria-hidden="true"></i>Vector HD</span>
             </div>
-            <div class="tool-card-action">Launch QR Tool <i class="fas fa-arrow-right"></i></div>
+            <div class="tool-card-action">Launch QR Tool <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
         </a>
 
         <a href="{{ route('tools.image-compressor') }}" class="featured-tool-card" data-category="media" data-tags="image compressor optimizer webp png jpg">
-            <div class="tool-icon-box"><i class="fas fa-compress-alt"></i></div>
+            <div class="tool-icon-box"><i class="fas fa-compress-alt" aria-hidden="true"></i></div>
             <h3 class="tool-card-title">Image Compressor <small style="display:block; font-size:0.75rem; color:var(--text-muted); font-weight:400;">Visual Forge</small></h3>
             <p class="tool-card-desc">Intelligent client-side image compression reducing payload size up to 85% while maintaining crisp fidelity.</p>
             <div class="tool-sub-tags">
-                <span class="sub-tag"><i class="fas fa-check me-1"></i>WebP / PNG</span>
-                <span class="sub-tag"><i class="fas fa-check me-1"></i>85% Smaller</span>
-                <span class="sub-tag"><i class="fas fa-check me-1"></i>Bulk Compress</span>
+                <span class="sub-tag"><i class="fas fa-check me-1" aria-hidden="true"></i>WebP / PNG</span>
+                <span class="sub-tag"><i class="fas fa-check me-1" aria-hidden="true"></i>85% Smaller</span>
+                <span class="sub-tag"><i class="fas fa-check me-1" aria-hidden="true"></i>Bulk Compress</span>
             </div>
-            <div class="tool-card-action">Compress Image <i class="fas fa-arrow-right"></i></div>
+            <div class="tool-card-action">Compress Image <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
         </a>
 
         <a href="{{ route('tools.json-alchemist') }}" class="featured-tool-card" data-category="developer" data-tags="json formatter beautifier minifier validator">
-            <div class="tool-icon-box"><i class="fab fa-js"></i></div>
+            <div class="tool-icon-box"><i class="fas fa-code" aria-hidden="true"></i></div>
             <h3 class="tool-card-title">JSON Formatter & Validator <small style="display:block; font-size:0.75rem; color:var(--text-muted); font-weight:400;">JSON Alchemist</small></h3>
             <p class="tool-card-desc">Beautify, validate, format, and minify complex JSON data structures with real-time syntax highlighting.</p>
             <div class="tool-sub-tags">
-                <span class="sub-tag"><i class="fas fa-check me-1"></i>Beautify</span>
-                <span class="sub-tag"><i class="fas fa-check me-1"></i>Validate Schema</span>
-                <span class="sub-tag"><i class="fas fa-check me-1"></i>Minify</span>
+                <span class="sub-tag"><i class="fas fa-check me-1" aria-hidden="true"></i>Beautify</span>
+                <span class="sub-tag"><i class="fas fa-check me-1" aria-hidden="true"></i>Validate Schema</span>
+                <span class="sub-tag"><i class="fas fa-check me-1" aria-hidden="true"></i>Minify</span>
             </div>
-            <div class="tool-card-action">Format JSON <i class="fas fa-arrow-right"></i></div>
+            <div class="tool-card-action">Format JSON <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
         </a>
     </div>
 
@@ -667,23 +692,23 @@
 
     <div class="features-grid">
         <div class="feature-box">
-            <i class="fas fa-bolt"></i>
-            <h4>Sub-10ms Latency</h4>
+            <i class="fas fa-bolt" aria-hidden="true"></i>
+            <h3>Sub-10ms Latency</h3>
             <p>Runs locally in your web browser with zero server roundtrips.</p>
         </div>
         <div class="feature-box">
-            <i class="fas fa-user-shield"></i>
-            <h4>100% Private</h4>
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <h3>100% Private</h3>
             <p>Your files and data never leave your browser. Zero tracking.</p>
         </div>
         <div class="feature-box">
-            <i class="fas fa-infinity"></i>
-            <h4>Zero Limits</h4>
+            <i class="fas fa-infinity" aria-hidden="true"></i>
+            <h3>Zero Limits</h3>
             <p>No daily usage caps, subscription popups, or hidden fees.</p>
         </div>
         <div class="feature-box">
-            <i class="fas fa-mobile-alt"></i>
-            <h4>Cross-Platform</h4>
+            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+            <h3>Cross-Platform</h3>
             <p>Fully responsive on Mobile, Tablet, Desktop, and PWA environments.</p>
         </div>
     </div>

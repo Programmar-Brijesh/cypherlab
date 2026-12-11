@@ -8,13 +8,13 @@
             </a>
         </p>
         <div>
-            <a href="{{ route('about') }}" class="text-light opacity-75 me-3 small">About</a>
-            <a href="{{ route('home') }}" class="text-light opacity-75 me-3 small">Tools</a>
-            <a href="{{ route('blog.index') }}" class="text-light opacity-75 me-3 small">Blog</a>
-            <a href="{{ route('privacy') }}" class="text-light opacity-75 me-3 small">Privacy Policy</a>
-            <a href="{{ route('terms') }}" class="text-light opacity-75 me-3 small">Terms of Service</a>
-            <a href="{{ route('editorial.policy') }}" class="text-light opacity-75 me-3 small">Editorial Policy</a>
-            <a href="{{ route('contact') }}" class="text-light opacity-75 small">Contact</a>
+            <a href="{{ route('about') }}" class="text-light opacity-75 me-3 small py-2 d-inline-block">About</a>
+            <a href="{{ route('home') }}" class="text-light opacity-75 me-3 small py-2 d-inline-block">Tools</a>
+            <a href="{{ route('blog.index') }}" class="text-light opacity-75 me-3 small py-2 d-inline-block">Blog</a>
+            <a href="{{ route('privacy') }}" class="text-light opacity-75 me-3 small py-2 d-inline-block">Privacy Policy</a>
+            <a href="{{ route('terms') }}" class="text-light opacity-75 me-3 small py-2 d-inline-block">Terms of Service</a>
+            <a href="{{ route('editorial.policy') }}" class="text-light opacity-75 me-3 small py-2 d-inline-block">Editorial Policy</a>
+            <a href="{{ route('contact') }}" class="text-light opacity-75 small py-2 d-inline-block">Contact</a>
         </div>
     </div>
 </footer>

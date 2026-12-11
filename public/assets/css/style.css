@@ -46,6 +46,23 @@ body {
     text-align: center;
 }
 
+/* High-contrast accessible navbar button & keyboard focus rings */
+.navbar .btn-outline-primary {
+    color: #38bdf8;
+    border-color: rgba(56, 189, 248, 0.65);
+}
+.navbar .btn-outline-primary:hover,
+.navbar .btn-outline-primary:focus-visible {
+    color: #020617;
+    background-color: #38bdf8;
+    border-color: #38bdf8;
+}
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--neon-blue);
+    outline-offset: 2px;
+}
+
 /* ============================================
    TECH PREMIUM NAVBAR & FOOTER
    Neon/Cyberpunk Theme | Matching Landing Page

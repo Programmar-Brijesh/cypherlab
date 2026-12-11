@@ -17,14 +17,20 @@ class Phase3ALighthouseOptimizationTest extends TestCase
 
         $content = $response->getContent();
 
-        // Sequential heading hierarchy: H1 -> H2 -> H3 -> H4
+        // Sequential heading hierarchy: H1 -> H2 -> H3 (no H4 skip)
         $this->assertSame(1, preg_match_all('/<h1\b/i', $content));
         $response->assertSee('<h2 class="section-head-title">', false);
         $this->assertSame(3, preg_match_all('/<h2 class="section-head-title">/i', $content));
+        $this->assertSame(0, preg_match_all('/<h4\b/i', $content));
 
-        // Accessible search input & semantic button filter pills
+        // No Font Awesome brands icon on homepage (prevents fa-brands-400.woff2 download)
+        $this->assertSame(0, preg_match_all('/class="[^"]*\bfab\b[^"]*"/i', $content));
+
+        // Accessible search input, semantic button filter pills & 44px mobile tap targets
         $response->assertSee('id="toolSearchInput" aria-label="Search developer utilities"', false);
         $response->assertSee('<button type="button" class="tool-pill active" aria-pressed="true"', false);
+        $response->assertSee('min-height: 44px;', false);
+        $response->assertSee('aria-hidden="true"', false);
 
         // Contrast token updated
         $response->assertSee('--text-muted: #94a3b8;', false);
@@ -39,10 +45,25 @@ class Phase3ALighthouseOptimizationTest extends TestCase
         // Preserves existing gtag.js
         $response->assertSee('https://www.googletagmanager.com/gtag/js?id=G-95ZYXBPQF8', false);
 
-        // Preconnect + non-blocking Font Awesome + deferred Bootstrap bundle
+        // Preconnect + non-blocking Font Awesome + versioned assets + deferred Bootstrap bundle
         $response->assertSee('<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>', false);
         $response->assertSee('media="print" onload="this.media=\'all\'"', false);
-        $response->assertSee('bootstrap.bundle.min.js" defer></script>', false);
+
+        $bootstrapCssUrl = \App\Services\AssetService::url('assets/css/bootstrap.min.css');
+        $styleCssUrl = \App\Services\AssetService::url('assets/css/style.css');
+        $bootstrapJsUrl = \App\Services\AssetService::url('assets/js/bootstrap.bundle.min.js');
+
+        $this->assertStringContainsString('?v=', $bootstrapCssUrl);
+        $this->assertStringContainsString('?v=', $styleCssUrl);
+        $this->assertStringContainsString('?v=', $bootstrapJsUrl);
+
+        $response->assertSee($bootstrapCssUrl, false);
+        $response->assertSee($styleCssUrl, false);
+        $response->assertSee($bootstrapJsUrl . '" defer></script>', false);
+
+        // Ensure HTML responses are never marked publicly cacheable
+        $cacheControl = strtolower((string) $response->headers->get('Cache-Control'));
+        $this->assertStringNotContainsString('public', $cacheControl);
     }
 
     public function test_bootstrap_assets_do_not_reference_missing_source_maps(): void
