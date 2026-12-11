@@ -45,18 +45,20 @@ class Phase3ALighthouseOptimizationTest extends TestCase
         // Preserves existing gtag.js
         $response->assertSee('https://www.googletagmanager.com/gtag/js?id=G-95ZYXBPQF8', false);
 
-        // Preconnect + non-blocking Font Awesome + versioned assets + deferred Bootstrap bundle
-        $response->assertSee('<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>', false);
+        // Non-blocking local Font Awesome + versioned assets + deferred Bootstrap bundle
         $response->assertSee('media="print" onload="this.media=\'all\'"', false);
 
+        $faCssUrl = \App\Services\AssetService::url('assets/vendor/fontawesome/css/all.min.css');
         $bootstrapCssUrl = \App\Services\AssetService::url('assets/css/bootstrap.min.css');
         $styleCssUrl = \App\Services\AssetService::url('assets/css/style.css');
         $bootstrapJsUrl = \App\Services\AssetService::url('assets/js/bootstrap.bundle.min.js');
 
+        $this->assertStringContainsString('?v=', $faCssUrl);
         $this->assertStringContainsString('?v=', $bootstrapCssUrl);
         $this->assertStringContainsString('?v=', $styleCssUrl);
         $this->assertStringContainsString('?v=', $bootstrapJsUrl);
 
+        $response->assertSee($faCssUrl, false);
         $response->assertSee($bootstrapCssUrl, false);
         $response->assertSee($styleCssUrl, false);
         $response->assertSee($bootstrapJsUrl . '" defer></script>', false);

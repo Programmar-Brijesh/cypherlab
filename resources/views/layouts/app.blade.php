@@ -6,10 +6,9 @@
 
     <x-seo />
 
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="{{ \App\Services\AssetService::url('assets/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"></noscript>
+    <link href="{{ \App\Services\AssetService::url('assets/vendor/fontawesome/css/all.min.css') }}" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="{{ \App\Services\AssetService::url('assets/vendor/fontawesome/css/all.min.css') }}" rel="stylesheet"></noscript>
     <link href="{{ \App\Services\AssetService::url('assets/css/style.css') }}" rel="stylesheet">
 
     @if(config('ads.enabled') && config('ads.publisher_id'))

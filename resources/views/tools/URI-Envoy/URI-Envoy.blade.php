@@ -546,7 +546,7 @@
 @endsection
 
 @section('scripts')
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="{{ \App\Services\AssetService::url('assets/vendor/qrcodejs/qrcode.min.js') }}"></script>
 <script>
     const urlInput = document.getElementById('urlInput');
 

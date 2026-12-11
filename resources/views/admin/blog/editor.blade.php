@@ -7,10 +7,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>CypherLabs Blog Studio & Creator</title>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ \App\Services\AssetService::url('assets/vendor/fontawesome/css/all.min.css') }}">
+    <link href="{{ \App\Services\AssetService::url('assets/vendor/fonts/fonts.css') }}" rel="stylesheet">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/split.js/1.6.5/split.min.js"></script>
+    <script src="{{ \App\Services\AssetService::url('assets/vendor/splitjs/split.min.js') }}"></script>
 
     <link href="{{ \App\Services\AssetService::url('assets/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ \App\Services\AssetService::url('assets/css/style.css') }}" rel="stylesheet">

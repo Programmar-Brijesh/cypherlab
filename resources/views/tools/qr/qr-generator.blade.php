@@ -628,10 +628,10 @@
 @endsection
 
 @section('scripts')
-<script src="{{ asset('assets/js/qrcode.min.js') }}"></script>
+<script src="{{ \App\Services\AssetService::url('assets/js/qrcode.min.js') }}"></script>
 <script>
     if (typeof QRCode === 'undefined') {
-        document.write('<script src="https://cdn.jsdelivr.net/npm/qrcodejs2@0.0.2/qrcode.min.js"><\/script>');
+        document.write('<script src="{{ \App\Services\AssetService::url('assets/vendor/qrcodejs/qrcode.min.js') }}"><\/script>');
     }
 </script>
 <script>

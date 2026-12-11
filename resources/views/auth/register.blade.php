@@ -464,7 +464,7 @@
     </div>
 </div>
 
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{{ \App\Services\AssetService::url('assets/vendor/jquery/jquery-3.6.0.min.js') }}"></script>
 <script>
 document.getElementById('registerForm').addEventListener('submit', function(e) {
     const pwd = document.getElementById('password').value;

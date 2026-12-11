@@ -421,8 +421,8 @@ function updatePreview() {
         <html>
         <head>
             <meta charset="utf-8">
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+            <link href="/assets/vendor/fonts/fonts.css" rel="stylesheet">
             <style>
                 body {
                     background: #060812;
